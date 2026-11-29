@@ -7,14 +7,21 @@ import SubscriptionModal from '../components/SubscriptionModal';
 import AppShell from '../components/app/AppShell';
 import ScriptStudio from '../components/app/ScriptStudio';
 import PromptStudio from '../components/app/PromptStudio';
+import HistoryStudio from '../components/app/HistoryStudio';
 import { useAuth } from '../context/AuthContext';
+import { clearLastResult, getLatestPerType, loadLastResult, saveLastResult, TAB_FOR_TYPE } from '../lib/app/history';
 import { supabase } from '../lib/supabaseClient';
 import { getPlanLabel, hasProAccess } from '../utils/subscription';
 
 const FREE_SCRIPTS = 3;
 // URL value ⇄ internal tab key. The tab lives in the URL so a refresh keeps it.
-const TAB_FROM_QUERY = { prompts: 'video-prompt', ads: 'ad' };
-const QUERY_FROM_TAB = { 'video-prompt': 'prompts', ad: 'ads' };
+const TAB_FROM_QUERY = { prompts: 'video-prompt', ads: 'ad', history: 'history' };
+const QUERY_FROM_TAB = { 'video-prompt': 'prompts', ad: 'ads', history: 'history' };
+const RESULT_TYPES = ['script', 'ad', 'video_prompt'];
+
+// A newer navigation cancels an older one; Next.js rejects the old promise with
+// { cancelled: true } ("Abort fetching component for route"). That's expected, not an error.
+const quiet = (promise) => promise?.catch?.((err) => { if (!err?.cancelled) console.error(err); });
 
 export default function Generate() {
   const router = useRouter();
@@ -23,16 +30,69 @@ export default function Generate() {
   // Full-page overlay while activating Pro after a payment redirect
   const [activatingPro, setActivatingPro] = useState(false);
   const [showSubscriptionModal, setShowSubscriptionModal] = useState(false);
+  const [upgradeReason, setUpgradeReason] = useState(null);
   const [videoPromptInitialInput, setVideoPromptInitialInput] = useState('');
+  // Results to put back into each tab: { script|ad|video_prompt: { item, nonce } }
+  const [restore, setRestore] = useState({});
+  const [historyKey, setHistoryKey] = useState(0);
 
-  const activeTab = TAB_FROM_QUERY[router.query.tab] || 'script';
+  // The tab switches instantly from local state; the URL follows (so a refresh keeps it).
+  const [activeTab, setTab] = useState('script');
+  useEffect(() => {
+    if (router.isReady) setTab(TAB_FROM_QUERY[router.query.tab] || 'script');
+  }, [router.isReady, router.query.tab]);
   const setActiveTab = useCallback((tab) => {
+    setTab(tab);
     const query = { ...router.query };
     if (QUERY_FROM_TAB[tab]) query.tab = QUERY_FROM_TAB[tab];
     else delete query.tab;
-    router.replace({ pathname: '/generate', query }, undefined, { shallow: true });
+    if ((router.query.tab || '') !== (query.tab || '')) {
+      quiet(router.replace({ pathname: '/generate', query }, undefined, { shallow: true, scroll: false }));
+    }
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }, [router]);
+
+  // Bring back each tab's last result: this browser's copy first (instant), then the
+  // latest saved one from History for any tab that has nothing locally.
+  useEffect(() => {
+    if (!user?.uid) return undefined;
+    let cancelled = false;
+    const local = {};
+    RESULT_TYPES.forEach((type) => {
+      const item = loadLastResult(user.uid, type);
+      if (item) local[type] = { item, nonce: `local-${type}` };
+    });
+    setRestore(local);
+    getLatestPerType()
+      .then((latest) => {
+        if (cancelled) return;
+        setRestore((cur) => {
+          const next = { ...cur };
+          RESULT_TYPES.forEach((type) => {
+            if (!next[type] && latest[type]) next[type] = { item: latest[type], nonce: `server-${latest[type].id}` };
+          });
+          return next;
+        });
+      })
+      .catch(() => {}); // History not available yet: local copies still work.
+    return () => { cancelled = true; };
+  }, [user?.uid]);
+
+  // A studio finished (or cleared) a result.
+  const handleResult = useCallback((type, item) => {
+    if (!user?.uid) return;
+    if (item) saveLastResult(user.uid, type, item);
+    else clearLastResult(user.uid, type);
+    setHistoryKey((k) => k + 1);
+  }, [user?.uid]);
+
+  // Open something from History in its own tab.
+  const openFromHistory = useCallback((item) => {
+    if (!item?.type) return;
+    setRestore((cur) => ({ ...cur, [item.type]: { item, nonce: `open-${item.id}-${Date.now()}` } }));
+    if (user?.uid) saveLastResult(user.uid, item.type, item);
+    setActiveTab(TAB_FOR_TYPE[item.type] || 'script');
+  }, [setActiveTab, user?.uid]);
 
   // serverPlan (from /api/auth/me) is the authoritative, DB-backed status.
   // Once loaded, both the Pro flag and the label come from it so they can never
@@ -156,28 +216,32 @@ export default function Generate() {
         if (fresh) setServerPlan(fresh);
 
         setActivatingPro(false);
-        router.replace('/generate', undefined, { shallow: true });
+        quiet(router.replace('/generate', undefined, { shallow: true }));
 
         if (proActivated) toast.success('Payment successful! Your Pro access is now active. 🎉');
         else toast.success('Payment received! If your plan hasn’t updated, please contact support.');
       } else if (payment === 'failed') {
         toast.error('Payment failed. Please try again or contact support.');
-        router.replace('/generate', undefined, { shallow: true });
+        quiet(router.replace('/generate', undefined, { shallow: true }));
       } else if (payment === 'error') {
         toast.error('An error occurred. Please contact support if payment was deducted.');
-        router.replace('/generate', undefined, { shallow: true });
+        quiet(router.replace('/generate', undefined, { shallow: true }));
       }
     };
 
     handlePaymentStatus().catch((err) => {
       console.error('Payment status error:', err);
       setActivatingPro(false);
-      router.replace('/generate', undefined, { shallow: true });
+      quiet(router.replace('/generate', undefined, { shallow: true }));
     });
   // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [router.query.payment]);
 
-  const openUpgrade = useCallback(() => setShowSubscriptionModal(true), []);
+  // reason 'limit' = the free generations (or this period's scripts) are used up.
+  const openUpgrade = useCallback((reason) => {
+    setUpgradeReason(typeof reason === 'string' ? reason : null);
+    setShowSubscriptionModal(true);
+  }, []);
 
   const sendToPrompts = useCallback((scriptBody) => {
     setVideoPromptInitialInput(`${scriptBody}-${Date.now()}`);
@@ -213,6 +277,8 @@ export default function Generate() {
               onUpgrade={openUpgrade}
               onSendToPrompts={sendToPrompts}
               refreshUserProfile={refreshUsage}
+              restore={restore.script}
+              onResult={handleResult}
             />
           </div>
           <div hidden={activeTab !== 'ad'}>
@@ -222,15 +288,23 @@ export default function Generate() {
               onUpgrade={openUpgrade}
               onSendToPrompts={sendToPrompts}
               refreshUserProfile={refreshUsage}
+              restore={restore.ad}
+              onResult={handleResult}
             />
           </div>
           <div hidden={activeTab !== 'video-prompt'}>
             <PromptStudio
               isProUser={isProUser}
+              freeLeft={usage.left}
               onUpgrade={openUpgrade}
               initialInput={videoPromptInitialInput}
               onGenerated={refreshUsage}
+              restore={restore.video_prompt}
+              onResult={handleResult}
             />
+          </div>
+          <div hidden={activeTab !== 'history'}>
+            <HistoryStudio active={activeTab === 'history'} onOpen={openFromHistory} refreshKey={historyKey} />
           </div>
         </AppShell>
 
@@ -238,6 +312,7 @@ export default function Generate() {
           isOpen={showSubscriptionModal}
           onClose={() => setShowSubscriptionModal(false)}
           userProfile={userProfile}
+          reason={upgradeReason}
         />
       </ProtectedRoute>
     </>

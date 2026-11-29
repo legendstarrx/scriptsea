@@ -120,6 +120,13 @@ export default function PromptTool({
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [model]);
 
+  // Inside Google Flow the lengths follow the model picked there (Veo 3.1 or Omni Flash).
+  const lengthOptions = (current.variants && picker.find((x) => x.id === variant)?.lengths) || current.lengths;
+  useEffect(() => {
+    if (seconds && !lengthOptions.includes(Number(seconds))) setSeconds('');
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [variant]);
+
   const modelLabel = current.variants
     ? `${current.variants.find((v) => v.id === variant)?.label || ''} in ${current.label}`
     : current.label;
@@ -267,7 +274,7 @@ export default function PromptTool({
               <span className="mb-1 block font-medium text-zinc-600">Clip length</span>
               <select value={seconds} onChange={(e) => setSeconds(e.target.value)} className="w-full rounded-xl border-0 bg-white px-3 py-2 ring-1 ring-zinc-200 focus:ring-2 focus:ring-brand-500">
                 <option value="">Auto</option>
-                {current.lengths.map((l) => <option key={l} value={l}>{l} seconds</option>)}
+                {lengthOptions.map((l) => <option key={l} value={l}>{l} seconds</option>)}
               </select>
             </label>
             <label className="block text-sm">

@@ -25,7 +25,7 @@ const PRO_FEATURES = [
 const PLANS = [
   {
     name: 'Free', price: '$0', per: '', tagline: 'See it work on your own idea.',
-    features: ['3 free scripts or ad scripts', '15 and 30 second lengths', 'See exactly how it works', 'No credit card'],
+    features: ['3 free scripts or ad scripts', 'Turn one into a video prompt set', '15 and 30 second lengths', 'See exactly how it works', 'No credit card'],
     cta: 'Start Free',
   },
   {
@@ -41,10 +41,10 @@ const PLANS = [
 ];
 
 const FAQS = [
-  { q: 'What counts as one script?', a: 'On Pro, each generation counts as one, whether it is a script or a set of video prompts. Both use the same allowance.' },
-  { q: 'Can I cancel?', a: 'Yes. Email support@scriptsea.com and we will cancel your plan. If something went wrong, you can ask for a refund within 7 days of purchase, as explained in our refund policy.' },
+  { q: 'What counts as one script?', a: 'Each generation counts as one, whether it is a script or a set of video prompts. Both use the same allowance, on the free plan and on Pro.' },
+  { q: 'Can I cancel?', a: 'Yes. In the app, open your account and tap Cancel subscription. It opens a chat with our team and we cancel your plan for you. You can also email support@scriptsea.com. If something went wrong, you can ask for a refund within 7 days of purchase, as explained in our refund policy.' },
   { q: 'Do I need a card for the free plan?', a: 'No. Sign up with Google or email and you get 3 free scripts straight away.' },
-  { q: 'Which plan should I pick?', a: 'If you post a few times a week, Weekly is enough. If you post daily or test lots of ad hooks, Monthly gives you 4 times the scripts for the best price.' },
+  { q: 'Which plan should I pick?', a: 'If you post a few times a week, Weekly is enough. If you post daily or test lots of ad hooks, Monthly is the best value: 60 scripts for $19.99, less than the roughly $21.60 a month you would pay weekly.' },
 ];
 
 export default function PricingPage() {

@@ -27,11 +27,11 @@ const MODELS = ['Seedance', 'Kling', 'Veo', 'Sora', 'Wan', 'Hailuo'];
 // Clip lengths each model can generate. We time every clip to its script line
 // using only these, so there's no length to pick. Must match lib/server/prompts/video.js.
 const TARGETS = [
-  { id: 'any', label: 'Any model', hint: 'Clips of 4-10 seconds, timed to your script' },
+  { id: 'any', label: 'Any model', hint: 'Clips of 4-10 seconds, a range every current model can make, timed to your script' },
   { id: 'seedance25', label: 'Seedance 2.5', hint: 'Clips up to 30 seconds, timed to your script' },
   { id: 'seedance', label: 'Seedance 2.0', hint: 'Clips of 4-15 seconds, timed to your script' },
-  { id: 'kling', label: 'Kling 3.0', hint: 'Multi-shot clips of 3, 5, 8, 10 or 15 seconds' },
-  { id: 'omni', label: 'Omni Flash', hint: 'Clips of 4, 6, 8 or 10 seconds' },
+  { id: 'kling', label: 'Kling 4.0', hint: 'Multi-shot clips of 3 to 30 seconds, with sound and lip-sync' },
+  { id: 'omni', label: 'Omni Flash', hint: 'Any length from 3 to 15 seconds (Omni 1.2 Flash), with sound and lip-sync' },
   { id: 'veo', label: 'Veo 3.1', hint: 'Clips of 4, 6 or 8 seconds, with sound and dialogue' },
   { id: 'sora', label: 'Sora 2', hint: 'Clips of 4, 8 or 12 seconds, simple shots' },
 ];
@@ -74,7 +74,7 @@ function CopyButton({ text, label = 'Copy', variant = 'secondary', size = 'sm' }
   );
 }
 
-function EmptyOutput({ isProUser, onUpgrade }) {
+function EmptyOutput({ isProUser, freeLeft, onUpgrade }) {
   return (
     <Card className="flex min-h-[420px] flex-col items-center justify-center p-8 text-center lg:min-h-[640px]">
       <div className="w-full max-w-sm space-y-3">
@@ -95,9 +95,41 @@ function EmptyOutput({ isProUser, onUpgrade }) {
       <div className="mt-5 flex flex-wrap justify-center gap-2">
         {MODELS.map((m) => <Badge key={m} tone="zinc">{m}</Badge>)}
       </div>
-      {!isProUser && (
-        <Button className="mt-8" icon="crown" onClick={onUpgrade}>Unlock video prompts</Button>
+      {!isProUser && freeLeft > 0 && (
+        <p className="mt-8 max-w-sm text-sm text-zinc-500">Free plan: a prompt set uses one of your free generations.</p>
       )}
+      {!isProUser && freeLeft <= 0 && (
+        <Button className="mt-8" icon="crown" onClick={onUpgrade}>Go Pro for more prompt sets</Button>
+      )}
+    </Card>
+  );
+}
+
+/** The two images to make once and attach to every clip. */
+function ReferenceCard({ reference, charImage }) {
+  const items = [
+    reference?.character && { key: 'char', title: 'Character image prompt', desc: charImage ? 'Make this image first, then attach it to every clip.' : 'Optional: make this image and attach it to every clip to lock the face.', prompt: reference.character },
+    reference?.scene && { key: 'scene', title: 'Scene image prompt', desc: 'The main location with nobody in it. Attach it with the character so the room stays the same.', prompt: reference.scene },
+  ].filter(Boolean);
+  if (!items.length) return null;
+  return (
+    <Card className="p-5 sm:p-6">
+      <p className="flex items-center gap-2 text-[15px] font-semibold text-zinc-900"><Icon name="image" className="h-4 w-4 text-brand-500" /> Make these images first</p>
+      <p className="mt-1 text-sm text-zinc-500">Same face, same outfit and same room in every clip comes from reference images, not from longer descriptions.</p>
+      <div className="mt-4 space-y-3">
+        {items.map((it) => (
+          <div key={it.key} className="rounded-2xl bg-zinc-50 p-4 ring-1 ring-zinc-200/70">
+            <div className="flex items-center justify-between gap-3">
+              <div>
+                <p className="text-sm font-semibold text-zinc-900">{it.title}</p>
+                <p className="text-[13px] text-zinc-500">{it.desc}</p>
+              </div>
+              <CopyButton text={it.prompt} />
+            </div>
+            <p className="mt-3 text-sm leading-6 text-zinc-700">{it.prompt}</p>
+          </div>
+        ))}
+      </div>
     </Card>
   );
 }
@@ -205,7 +237,7 @@ function SceneCard({ scene, index, total }) {
   );
 }
 
-export default function PromptStudio({ isProUser, onUpgrade, initialInput, onGenerated }) {
+export default function PromptStudio({ isProUser, freeLeft = 0, onUpgrade, initialInput, onGenerated, restore, onResult }) {
   const [input, setInput] = useState('');
   const [target, setTarget] = useState('any');
   const targetInfo = TARGETS.find((t) => t.id === target) || TARGETS[0];
@@ -214,7 +246,10 @@ export default function PromptStudio({ isProUser, onUpgrade, initialInput, onGen
   const [charAppearance, setCharAppearance] = useState('auto');
   const [animStyle, setAnimStyle] = useState('3d-pixar');
   const [withVoiceover, setWithVoiceover] = useState(false);
+  const [useCharacterImage, setUseCharacterImage] = useState(false);
   const [scenes, setScenes] = useState([]);
+  // How the shown result was made (labels follow the result, not the form).
+  const [resultMeta, setResultMeta] = useState({});
   const [negativePrompt, setNegativePrompt] = useState('');
   const [tip, setTip] = useState('');
   const [truncated, setTruncated] = useState(false);
@@ -226,30 +261,71 @@ export default function PromptStudio({ isProUser, onUpgrade, initialInput, onGen
     if (initialInput) setInput(initialInput.replace(/-\d+$/, ''));
   }, [initialInput]);
 
+  const showResult = (result) => {
+    setScenes(result.scenes || []);
+    setNegativePrompt(result.negativePrompt || '');
+    setTip(result.tip || '');
+    setTruncated(Boolean(result.truncated));
+    setResultMeta({ talking: Boolean(result.talking), withVoiceover: Boolean(result.withVoiceover), charImage: Boolean(result.charImage), reference: result.reference || null });
+  };
+
+  // Restore a saved prompt set (last one on this device, or one opened from History).
+  const restoredNonce = useRef(null);
+  useEffect(() => {
+    const item = restore?.item;
+    if (!item || restoredNonce.current === restore.nonce || loading) return;
+    if (scenes.length && !String(restore.nonce).startsWith('open-')) return;
+    restoredNonce.current = restore.nonce;
+    const inp = item.inputs || {};
+    if (!item.output?.scenes?.length) return;
+    setInput(inp.input || '');
+    if (inp.target) setTarget(inp.target);
+    if (inp.style) setStyle(inp.style);
+    setWithVoiceover(Boolean(inp.withVoiceover));
+    setUseCharacterImage(Boolean(inp.useCharacterImage));
+    if (inp.charGender) setCharGender(inp.charGender);
+    if (inp.charAppearance) setCharAppearance(inp.charAppearance);
+    if (inp.animStyle) setAnimStyle(inp.animStyle);
+    showResult(item.output);
+    setErr('');
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [restore?.nonce]);
+
   const generate = async () => {
     if (!input.trim()) { setErr('Paste your script or describe your video first.'); return; }
-    if (!isProUser) { onUpgrade(); return; }
+    // Free accounts can use their free generations here; the server checks the allowance.
+    if (!isProUser && freeLeft <= 0) { onUpgrade('limit'); return; }
     setErr(''); setScenes([]); setNegativePrompt(''); setLoading(true);
     if (typeof window !== 'undefined' && window.innerWidth < 1024) {
       requestAnimationFrame(() => outputRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' }));
     }
     try {
-      const result = await generateVideoPrompts({
+      const noPeople = style === 'broll' && charGender === 'none';
+      const settings = {
         input: input.trim(),
         target, style, withVoiceover,
+        useCharacterImage: useCharacterImage && !noPeople,
         // 'none' (No people) only means something for B-roll.
         charGender: charGender !== 'auto' && (charGender !== 'none' || style === 'broll') ? charGender : undefined,
         charAppearance: charAppearance !== 'auto' && !(style === 'broll' && charGender === 'none') ? charAppearance : undefined,
         animStyle: style === 'animation' ? animStyle : undefined,
-      });
-      setScenes(result.scenes || []);
-      setNegativePrompt(result.negativePrompt || '');
-      setTip(result.tip || '');
-      setTruncated(Boolean(result.truncated));
+      };
+      const result = await generateVideoPrompts(settings);
+      showResult(result);
       if (!result.scenes?.length) setErr('We couldn’t build the clips this time. Please try again.');
+      else {
+        // Keep it: a refresh brings it back, and it shows up in History.
+        const { generationId, ...output } = result;
+        onResult?.('video_prompt', {
+          id: generationId || undefined,
+          inputs: { ...settings, charGender, charAppearance, animStyle },
+          output,
+          created_at: new Date().toISOString(),
+        });
+      }
       onGenerated?.();
     } catch (e) {
-      if (e?.code === 'limit_reached') { onUpgrade(); return; }
+      if (e?.code === 'limit_reached') { onUpgrade('limit'); return; }
       setErr(e?.message || 'Something went wrong.');
     } finally {
       setLoading(false);
@@ -257,13 +333,16 @@ export default function PromptStudio({ isProUser, onUpgrade, initialInput, onGen
   };
 
   const fullVoiceover = scenes.map((s) => s.voiceover).filter(Boolean).join(' ');
+  const noPeopleNow = style === 'broll' && charGender === 'none';
 
   return (
     <div className="mx-auto max-w-[1400px] px-4 py-6 sm:px-6 lg:px-10 lg:py-10">
       <PageHeader
         title="Video Prompts"
         subtitle="Turn a script into scene-by-scene prompts for any AI video model."
-        right={!isProUser && <Badge className="!py-1"><Icon name="crown" className="h-3.5 w-3.5" />Pro feature</Badge>}
+        right={!isProUser && (freeLeft > 0
+          ? <Badge tone="zinc" className="!py-1">Uses 1 free generation</Badge>
+          : <Badge className="!py-1"><Icon name="crown" className="h-3.5 w-3.5" />Pro feature</Badge>)}
       />
 
       <div className="mt-6 grid items-start gap-6 lg:mt-8 lg:grid-cols-[minmax(0,460px)_minmax(0,1fr)] xl:gap-8">
@@ -334,17 +413,26 @@ export default function PromptStudio({ isProUser, onUpgrade, initialInput, onGen
               desc={style === 'ugc' ? 'Off: they act silently and you add your own voice later' : 'The script is read over the visuals'}
             />
 
+            {!noPeopleNow && (
+              <Toggle
+                checked={useCharacterImage}
+                onChange={setUseCharacterImage}
+                label="I'll attach a character image"
+                desc="Clips say to use your attached character as they are, instead of describing the face again. Keeps the same person in every clip."
+              />
+            )}
+
             {err && <Alert onClose={() => setErr('')}>{err}</Alert>}
 
-            <Button size="lg" className="w-full" icon={isProUser ? 'sparkles' : 'lock'} loading={loading} onClick={generate}>
-              {loading ? 'Writing your prompts…' : isProUser ? 'Generate video prompts' : 'Unlock video prompts'}
+            <Button size="lg" className="w-full" icon={isProUser || freeLeft > 0 ? 'sparkles' : 'lock'} loading={loading} onClick={generate}>
+              {loading ? 'Writing your prompts…' : isProUser || freeLeft > 0 ? 'Generate video prompts' : 'Go Pro for more prompt sets'}
             </Button>
           </div>
         </Card>
 
         {/* ── Output ───────────────────────────────────────────────── */}
         <div ref={outputRef} className="scroll-mt-20">
-          {loading ? <LoadingOutput /> : scenes.length === 0 ? <EmptyOutput isProUser={isProUser} onUpgrade={onUpgrade} /> : (
+          {loading ? <LoadingOutput /> : scenes.length === 0 ? <EmptyOutput isProUser={isProUser} freeLeft={freeLeft} onUpgrade={onUpgrade} /> : (
             <div className="animate-fade-up space-y-6">
               <Card className="flex flex-wrap items-center justify-between gap-3 p-4 sm:px-6">
                 <div>
@@ -357,9 +445,11 @@ export default function PromptStudio({ isProUser, onUpgrade, initialInput, onGen
                 </div>
                 <div className="flex gap-2">
                   <Button variant="ghost" size="sm" icon="refresh" onClick={generate}>Regenerate</Button>
-                  <CopyButton text={allPromptsText(scenes, negativePrompt)} label="Copy all" variant="primary" />
+                  <CopyButton text={allPromptsText(scenes, negativePrompt, resultMeta.reference)} label="Copy all" variant="primary" />
                 </div>
               </Card>
+
+              <ReferenceCard reference={resultMeta.reference} charImage={resultMeta.charImage} />
 
               <div>
                 {scenes.map((scene, i) => <SceneCard key={i} scene={scene} index={i} total={scenes.length} />)}
@@ -368,11 +458,19 @@ export default function PromptStudio({ isProUser, onUpgrade, initialInput, onGen
               {fullVoiceover && (
                 <Card className="p-5 sm:p-6">
                   <div className="flex items-center justify-between gap-3">
-                    <p className="flex items-center gap-2 text-[15px] font-semibold text-zinc-900"><Icon name="mic" className="h-4 w-4 text-brand-500" /> Full voiceover</p>
+                    <p className="flex items-center gap-2 text-[15px] font-semibold text-zinc-900">
+                      <Icon name="mic" className="h-4 w-4 text-brand-500" /> {resultMeta.talking ? 'Full script (for captions)' : 'Full voiceover'}
+                    </p>
                     <CopyButton text={fullVoiceover} />
                   </div>
                   <p className="mt-3 text-[15px] leading-7 text-zinc-700">{fullVoiceover}</p>
-                  <p className="mt-3 text-sm text-zinc-400">Record it in one take, then split it across your clips when you edit.</p>
+                  {resultMeta.talking ? (
+                    <p className="mt-3 text-sm text-zinc-400">The voice comes from the clips themselves. Use this text for captions.</p>
+                  ) : resultMeta.withVoiceover ? (
+                    <p className="mt-3 text-sm text-zinc-400">Each clip includes its own narration line. If you&apos;d rather use your own voice, record this in one take and split it across your clips.</p>
+                  ) : (
+                    <p className="mt-3 text-sm text-zinc-400">Record it in one take, then split it across your clips when you edit.</p>
+                  )}
                 </Card>
               )}
 

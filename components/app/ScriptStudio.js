@@ -159,9 +159,10 @@ function ScriptBody({ body }) {
 }
 
 // ── Main ──────────────────────────────────────────────────────────────────────
-export default function ScriptStudio({ mode = 'viral', isProUser, onUpgrade, onSendToPrompts, refreshUserProfile }) {
+export default function ScriptStudio({ mode = 'viral', isProUser, onUpgrade, onSendToPrompts, refreshUserProfile, restore, onResult }) {
   const isAd = mode === 'ad';
   const copy = MODE[mode];
+  const resultType = isAd ? 'ad' : 'script';
 
   // viral fields
   const [videoTopic, setVideoTopic] = useState('');
@@ -203,6 +204,32 @@ export default function ScriptStudio({ mode = 'viral', isProUser, onUpgrade, onS
   useEffect(() => {
     if (isProUser && !isAd && !durationTouched.current) setDurationState('60 sec');
   }, [isProUser, isAd]);
+
+  const restoredNonce = useRef(null);
+  useEffect(() => {
+    const item = restore?.item;
+    if (!item || restoredNonce.current === restore.nonce || isGenerating) return;
+    // A result already on screen wins over the automatic restore, but not over History.
+    if (rawScript && !String(restore.nonce).startsWith('open-')) return;
+    restoredNonce.current = restore.nonce;
+    const inp = item.inputs || {};
+    const text = item.output?.text;
+    if (!text) return;
+    if (isAd) {
+      setProductUrl(inp.url || ''); setProduct(inp.product || ''); setAudience(inp.audience || '');
+      setProof(inp.proof || ''); setAngle(inp.angle || 'auto'); setAwareness(inp.awareness || 'cold');
+    } else {
+      setVideoTopic(inp.topic || ''); setFormat(inp.format || 'auto');
+      if (inp.reference?.url) { setViralReference(inp.reference.url); setVideoInfo(inp.reference); }
+    }
+    if (inp.platform) setSelectedPlatform(inp.platform);
+    if (inp.duration) { durationTouched.current = true; setDurationState(inp.duration); }
+    if (inp.tone) setSelectedTone(inp.tone);
+    setRawScript(text);
+    setUsedSettings({ platform: inp.platform || selectedPlatform, duration: inp.duration || duration, tone: inp.tone || 'auto' });
+    setError('');
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [restore?.nonce]);
 
   const script = useMemo(() => (rawScript ? parseScript(rawScript) : null), [rawScript]);
   const words = script ? countWords(script.body) : 0;
@@ -276,10 +303,19 @@ export default function ScriptStudio({ mode = 'viral', isProUser, onUpgrade, onS
       setRawScript(text);
       setUsedSettings({ platform: selectedPlatform, duration, tone: selectedTone });
       setCopied(null);
+      // Keep it: a refresh brings it back, and it shows up in History.
+      const savedInputs = isAd
+        ? { ...settings }
+        : { ...settings, creator: settings.creator?.name || '' };
+      onResult?.(resultType, {
+        inputs: { ...savedInputs, duration, platform: selectedPlatform, tone: selectedTone },
+        output: { text },
+        created_at: new Date().toISOString(),
+      });
       refreshUserProfile?.().catch(() => {});
     } catch (err) {
       console.error('Generation error:', err);
-      if (err?.code === 'limit_reached') onUpgrade();
+      if (err?.code === 'limit_reached') onUpgrade('limit');
       else setError(err?.message || 'Something went wrong. Please try again.');
     } finally {
       setIsGenerating(false);
@@ -319,6 +355,7 @@ export default function ScriptStudio({ mode = 'viral', isProUser, onUpgrade, onS
     setVideoTopic(''); setViralReference(''); setVideoInfo(null);
     setProductUrl(''); setProduct(''); setAudience(''); setProof('');
     setRawScript(''); setUsedSettings(null); setError('');
+    onResult?.(resultType, null); // so a refresh doesn't bring the old one back
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
@@ -671,6 +708,27 @@ export default function ScriptStudio({ mode = 'viral', isProUser, onUpgrade, onS
                       <p className="mt-3 inline-block rounded-xl bg-ink px-4 py-2.5 text-lg font-bold text-white">{script.overlay}</p>
                     </div>
                   )}
+                </Card>
+              )}
+
+              {script.thumbnails?.length > 0 && (
+                <Card className="animate-fade-up p-6 sm:p-8">
+                  <h3 className="flex items-center gap-2 text-[15px] font-semibold text-zinc-900">
+                    <Icon name="image" className="h-4 w-4 text-brand-500" /> Thumbnail ideas
+                  </h3>
+                  <p className="mt-1 text-sm text-zinc-500">What to show, and the few words to put on it.</p>
+                  <div className="mt-4 space-y-2.5">
+                    {script.thumbnails.map((idea, i) => (
+                      <div key={i} className="flex items-start gap-3 rounded-2xl bg-zinc-50 p-4 ring-1 ring-zinc-200/70">
+                        <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-white text-xs font-bold text-brand-500 ring-1 ring-zinc-200">{i + 1}</span>
+                        <p className="flex-1 text-[15px] leading-relaxed text-zinc-800">{idea}</p>
+                        <button type="button" onClick={() => copyText(idea, `thumb-${i}`, 'Thumbnail idea copied')}
+                          className="rounded-lg p-1.5 text-zinc-400 transition hover:bg-zinc-200 hover:text-zinc-700" aria-label="Copy thumbnail idea">
+                          <Icon name={copied === `thumb-${i}` ? 'check' : isProUser ? 'copy' : 'lock'} className="h-4 w-4" />
+                        </button>
+                      </div>
+                    ))}
+                  </div>
                 </Card>
               )}
 

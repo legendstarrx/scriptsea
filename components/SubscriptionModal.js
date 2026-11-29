@@ -17,7 +17,7 @@ const PRO_FEATURES = [
 
 const PLANS = {
   weekly: { name: 'Pro Weekly', price: '$4.99', per: '/week', scripts: '15 scripts every week', note: 'Good for a busy week' },
-  monthly: { name: 'Pro Monthly', price: '$19.99', per: '/month', scripts: '60 scripts every month', note: '4× the scripts. Best price per script.' },
+  monthly: { name: 'Pro Monthly', price: '$19.99', per: '/month', scripts: '60 scripts every month', note: 'Costs less than paying weekly (about $21.60 a month).' },
 };
 
 function FeatureList({ className }) {
@@ -59,7 +59,24 @@ function PlanCard({ plan, featured, onSelect, loading, cta }) {
   );
 }
 
-const SubscriptionModal = ({ isOpen, onClose, userProfile }) => {
+// Shown at the top when the user just ran out (reason="limit").
+function LimitBanner({ isPro }) {
+  return (
+    <div className="mb-5 flex items-start gap-3 rounded-2xl bg-amber-50 p-4 text-left ring-1 ring-amber-200">
+      <Icon name="info" className="mt-0.5 h-5 w-5 shrink-0 text-amber-600" />
+      <div>
+        <p className="text-[15px] font-semibold text-zinc-900">{isPro ? 'You’ve used this period’s scripts' : 'You’ve used your 3 free generations'}</p>
+        <p className="mt-0.5 text-sm text-zinc-600">
+          {isPro
+            ? 'Monthly gives you 60 scripts for $19.99, less than paying weekly.'
+            : 'Pro gives you 15 or 60 scripts and prompt sets, every length up to 60 minutes, copy and export, and creator styles.'}
+        </p>
+      </div>
+    </div>
+  );
+}
+
+const SubscriptionModal = ({ isOpen, onClose, userProfile, reason = null }) => {
   const { user } = useAuth();
   const [loadingPlan, setLoadingPlan] = useState(null);
   const [error, setError] = useState('');
@@ -114,8 +131,9 @@ const SubscriptionModal = ({ isOpen, onClose, userProfile }) => {
     return (
       <Modal onClose={onClose} size="md" labelledBy="sub-title">
         <div className="p-6 sm:p-8">
+          {reason === 'limit' && <LimitBanner isPro />}
           <Badge tone="zinc">Current plan: Pro Weekly</Badge>
-          <h2 id="sub-title" className="mt-3 text-2xl font-bold text-zinc-950">Get 4× the scripts for less</h2>
+          <h2 id="sub-title" className="mt-3 text-2xl font-bold text-zinc-950">Pay less every month</h2>
           <p className="mt-2 text-zinc-500">Monthly gives you 60 scripts for $19.99. Weekly works out to about $21.60 a month for 15 a week.</p>
 
           <div className="mt-6 grid grid-cols-2 gap-3">
@@ -163,6 +181,7 @@ const SubscriptionModal = ({ isOpen, onClose, userProfile }) => {
         </div>
 
         <div className="p-6 sm:p-8">
+          {reason === 'limit' && <LimitBanner isPro={false} />}
           <div className="space-y-5 pt-2">
             <PlanCard plan="monthly" featured cta="Get Pro Monthly" loading={loadingPlan === 'monthly'} onSelect={() => handleUpgrade('monthly')} />
             <PlanCard plan="weekly" cta="Get Pro Weekly" loading={loadingPlan === 'weekly'} onSelect={() => handleUpgrade('weekly')} />

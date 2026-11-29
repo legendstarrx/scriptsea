@@ -1,13 +1,15 @@
 import { claudeConfigured, generate, GenerationError } from '../../../lib/server/claude';
 import { refundCredit, requireUser, reserveCredit, sendUsageError } from '../../../lib/server/usage';
-import { assembleScenes, buildVideoRequest } from '../../../lib/server/prompts/video';
+import { assembleScenes, buildVideoRequest, TARGET_MODELS } from '../../../lib/server/prompts/video';
+import { saveGeneration, titleFrom } from '../../../lib/server/history';
 
 export const config = { maxDuration: 300 };
 
 /**
  * POST /api/ai/video-prompt
  * Body: { input, target, duration (max clip length), style, withVoiceover, charGender, charAppearance, animStyle }
- * Returns { scenes, negativePrompt, tip, truncated }. Pro only.
+ * Returns { scenes, negativePrompt, tip, truncated, reference, ... }.
+ * Free accounts can use their free generations on prompt sets too.
  * Every request builds its own prompt from scratch: nothing is shared between users.
  */
 export default async function handler(req, res) {
@@ -24,7 +26,7 @@ export default async function handler(req, res) {
   let ticket = null;
   try {
     const user = await requireUser(req);
-    ticket = await reserveCredit(user, { proOnly: true, proMessage: 'Video prompts are part of Pro.' });
+    ticket = await reserveCredit(user);
 
     const data = await generate({
       system: request.system,
@@ -36,7 +38,27 @@ export default async function handler(req, res) {
 
     const result = assembleScenes({ data, plan: request.plan, ctx: request.ctx });
     if (!result.scenes.length) throw new GenerationError('We couldn’t build the scenes this time. Please try again.');
-    return res.status(200).json(result);
+
+    // Save to the user's History (best effort; never blocks the result).
+    const b = req.body || {};
+    const generationId = await saveGeneration({
+      userId: user.id,
+      type: 'video_prompt',
+      title: titleFrom('', b.input),
+      inputs: {
+        input: String(b.input || '').slice(0, 8000),
+        target: request.ctx.target,
+        style: request.ctx.style,
+        withVoiceover: Boolean(b.withVoiceover),
+        charGender: b.charGender || 'auto',
+        charAppearance: b.charAppearance || 'auto',
+        animStyle: b.animStyle || '',
+        useCharacterImage: Boolean(b.useCharacterImage),
+      },
+      output: result,
+      model: TARGET_MODELS[request.ctx.target]?.label || request.ctx.target,
+    });
+    return res.status(200).json({ ...result, generationId });
   } catch (err) {
     if (ticket) await refundCredit(ticket);
     if (err instanceof GenerationError) {

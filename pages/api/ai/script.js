@@ -1,4 +1,5 @@
-import { claudeConfigured, generate, GenerationError } from '../../../lib/server/claude';
+import { claudeConfigured, generate, GenerationError, MODEL } from '../../../lib/server/claude';
+import { saveGeneration, titleFrom } from '../../../lib/server/history';
 import { refundCredit, requireUser, reserveCredit, sendUsageError } from '../../../lib/server/usage';
 import { buildScriptRequest } from '../../../lib/server/prompts/script';
 
@@ -45,7 +46,22 @@ export default async function handler(req, res) {
         error: 'We couldn’t read that page (some sites block automatic reading). Add a short description of your product and try again. This one didn’t use a credit.',
       });
     }
-    return res.status(200).json({ text });
+    // Save to the user's History (best effort; never blocks the result).
+    const b = req.body || {};
+    const isAd = b.mode === 'ad';
+    const inputs = isAd
+      ? { mode: 'ad', url: b.url || '', product: b.product || '', audience: b.audience || '', proof: b.proof || '', angle: b.angle || 'auto', awareness: b.awareness || 'cold' }
+      : { mode: 'viral', topic: b.topic || '', format: b.format || 'auto', creator: b.creator?.name || '', reference: b.reference || null };
+    Object.assign(inputs, { duration: b.duration || '', platform: b.platform || '', tone: b.tone || 'auto' });
+    const generationId = await saveGeneration({
+      userId: user.id,
+      type: isAd ? 'ad' : 'script',
+      title: titleFrom(text, isAd ? (b.product || b.url) : b.topic),
+      inputs,
+      output: { text },
+      model: MODEL,
+    });
+    return res.status(200).json({ text, generationId });
   } catch (err) {
     if (ticket) await refundCredit(ticket);
     if (err instanceof GenerationError) {

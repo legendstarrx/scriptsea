@@ -3,6 +3,8 @@ import Link from 'next/link';
 import Navigation from '../components/Navigation';
 import Footer from '../components/Footer';
 import SEO from '../components/SEO';
+import AudienceSwitch from '../components/home/AudienceSwitch';
+import SeeWhatYouGet from '../components/home/SeeWhatYouGet';
 import { useAuthRedirect } from '../hooks/useAuthRedirect';
 import { organizationJsonLd, websiteJsonLd, softwareJsonLd, faqJsonLd } from '../lib/seo';
 
@@ -13,8 +15,8 @@ const DESCRIPTION =
 // Models with a dedicated page link to it; the rest are shown as plain chips.
 const MODELS = [
   { name: 'Seedance 2.5', href: '/seedance-prompt-generator' },
-  { name: 'Kling 3.0', href: '/kling-prompt-generator' },
-  { name: 'Omni Flash' },
+  { name: 'Kling 4.0', href: '/kling-prompt-generator' },
+  { name: 'Omni Flash', href: '/omni-flash-prompt-generator' },
   { name: 'Veo 3.1', href: '/veo-prompt-generator' },
   { name: 'Sora 2', href: '/sora-prompt-generator' },
   { name: 'Higgsfield' },
@@ -24,7 +26,7 @@ const FAQS = [
   { q: 'What is ScriptSea?', a: 'ScriptSea is an AI script generator, ad script writer and AI video prompt generator in one. Type an idea or paste a product link, get a viral script or an ad that sells, then turn it into clip-by-clip prompts for AI video models like Seedance, Kling, Omni Flash, Veo and Sora.' },
   { q: 'Can it write an ad from just my website?', a: 'Yes. Paste your product page link and ScriptSea reads it for the product, price, offer and real reviews, then writes the ad, three extra hooks to test and the on-screen text. It shows you exactly which facts it used, and it never makes up reviews or discounts.' },
   { q: 'How is this different from ChatGPT?', a: 'ChatGPT is a general chatbot. You have to tell it what to do, then fix what it gives you. ScriptSea is built only for video. Scripts open with a hook and fit your video length to the word. Video prompts keep the same character in every scene and use camera and light the way video models understand.' },
-  { q: 'Which AI video models do the prompts work with?', a: 'Seedance 2.5 and 2.0, Kling 3.0, Omni Flash, Veo 3.1, Sora 2 and tools like Higgsfield. Pick your model and every clip is sized to the lengths it supports and timed to your voiceover. They also work in any other text-to-video model.' },
+  { q: 'Which AI video models do the prompts work with?', a: 'Seedance 2.5 and 2.0, Kling 4.0, Omni Flash, Veo 3.1, Sora 2 and tools like Higgsfield. Pick your model and every clip is sized to the lengths it supports and timed to your voiceover. They also work in any other text-to-video model.' },
   { q: 'Do I need to know prompt engineering?', a: 'No. That is the whole point. Type your idea or paste your script, and ScriptSea handles the character, camera, lighting, style and pacing.' },
   { q: 'Can I try it for free?', a: 'Yes. You get 3 free scripts when you sign up, no card needed. After that, Pro is $4.99 a week for 15 scripts or $19.99 a month for 60, and unlocks video prompts too.' },
   { q: 'What makes the scripts go viral?', a: 'Every script opens with a hook, fits your video length to the word, and cuts anything that does not keep people watching. It is written the way people talk, not the way people write.' },
@@ -120,6 +122,9 @@ export default function Home() {
           </div>
         </section>
 
+        {/* ── WHO IT'S FOR: creators or business owners ───────────── */}
+        <AudienceSwitch />
+
         {/* ── HOW IT WORKS (3 steps) ──────────────────────────────── */}
         <section style={{ padding: 'clamp(3rem, 6vw, 5rem) 1rem', background: '#fff' }}>
           <div style={{ maxWidth: '1000px', margin: '0 auto', textAlign: 'center' }}>
@@ -157,6 +162,19 @@ export default function Home() {
               ))}
             </div>
           </div>
+        </section>
+
+        {/* ── SEE WHAT YOU GET (a real example) ───────────────────── */}
+        <SeeWhatYouGet />
+
+        {/* ── FREE TOOLS (for visitors not ready to sign up) ──────── */}
+        <section style={{ padding: '22px 1rem', background: '#fff', borderTop: '1px solid #f3f3f3', borderBottom: '1px solid #f3f3f3' }}>
+          <p style={{ maxWidth: '1000px', margin: '0 auto', textAlign: 'center', color: '#555', fontSize: '0.98rem' }}>
+            Not ready to sign up?{' '}
+            <Link href="/tools" style={{ color: '#FF3366', fontWeight: 700, textDecoration: 'none' }}>
+              Try a free prompt generator, no signup →
+            </Link>
+          </p>
         </section>
 
         {/* ── SCRIPT + PROMPT FEATURES ────────────────────────────── */}
