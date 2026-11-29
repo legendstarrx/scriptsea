@@ -664,7 +664,8 @@ export default function ScriptStudio({ mode = 'viral', isProUser, onUpgrade, onS
                       Export
                     </Button>
                     {exportOpen && (
-                      <div className="absolute bottom-full left-0 z-20 mb-2 w-48 overflow-hidden rounded-2xl bg-white p-1.5 shadow-lift ring-1 ring-zinc-200 sm:bottom-auto sm:top-full sm:mb-0 sm:mt-2">
+                      // Opens upward: the card clips anything below its bottom edge.
+                      <div className="absolute bottom-full left-0 z-20 mb-2 w-48 overflow-hidden rounded-2xl bg-white p-1.5 shadow-lift ring-1 ring-zinc-200">
                         <button type="button" onClick={() => handleExport('pdf')} className="flex w-full items-center gap-2 rounded-xl px-3 py-2.5 text-sm font-medium text-zinc-700 hover:bg-zinc-100">
                           <Icon name="script" className="h-4 w-4" /> PDF document
                         </button>
