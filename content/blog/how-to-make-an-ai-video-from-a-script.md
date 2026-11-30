@@ -140,4 +140,4 @@ Use natural lighting words, avoid heavy cinematic blur for everyday scenes, keep
 
 ## Try ScriptSea free
 
-[ScriptSea](/ai-script-generator) turns an idea into a script and a full set of AI video prompts, scene by scene, for Seedance, Kling, Veo, Sora and more. [Try ScriptSea free](/register). You get 3 free scripts, no card needed.
+[ScriptSea](/ai-script-generator) turns an idea into a script and a full set of AI video prompts, scene by scene, for Seedance, Kling, Veo, Omni Flash and more. [Try ScriptSea free](/register). You get 3 free scripts, no card needed.

@@ -15,7 +15,7 @@ relatedLinks:
 
 The fastest way to get better at AI video prompts is to look at prompts that work, then change them for your own idea. Reading theory helps, but seeing the same structure used for a skincare ad, a food clip and a mountain sunrise makes it click.
 
-Below are 30 AI video prompt examples sorted by category. Each one is written to work in most current models, like Seedance, Kling, Veo and Sora. After each category, there's a short note on why the prompts work, so you can write your own.
+Below are 30 AI video prompt examples sorted by category. Each one is written to work in most current models, like Seedance, Kling, Veo and Omni Flash. After each category, there's a short note on why the prompts work, so you can write your own.
 
 ## The pattern behind every example
 
@@ -209,7 +209,7 @@ Got an idea that isn't on this list? Our free [AI Video Prompt Generator](/ai-vi
 
 ### Do these prompts work in every AI video model?
 
-Most of them work as they are in Seedance, Kling, Veo, Sora and similar models. For the best results, adjust the format to your model, like timed beats for Seedance or labelled shots for Kling.
+Most of them work as they are in Seedance, Kling, Veo, Omni Flash and similar models. For the best results, adjust the format to your model, like timed beats for Seedance or labelled shots for Kling.
 
 ### How long should an AI video prompt be?
 
@@ -225,4 +225,4 @@ You can use and change these prompts freely. Check the terms of the AI video too
 
 ## Try ScriptSea free
 
-[ScriptSea](/ai-script-generator) writes the script and a full set of AI video prompts, scene by scene, for Seedance, Kling, Veo, Sora and more. [Try ScriptSea free](/register). You get 3 free scripts, no card needed.
+[ScriptSea](/ai-script-generator) writes the script and a full set of AI video prompts, scene by scene, for Seedance, Kling, Veo, Omni Flash and more. [Try ScriptSea free](/register). You get 3 free scripts, no card needed.

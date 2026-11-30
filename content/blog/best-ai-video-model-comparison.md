@@ -146,4 +146,4 @@ Yes. Use the same character and scene reference images in each model, keep your 
 
 ## Try ScriptSea free
 
-[ScriptSea](/ai-script-generator) writes your script and scene-by-scene prompts for the model you use, whether that's Seedance, Kling, Veo, Omni Flash or Sora. [Try ScriptSea free](/register). You get 3 free scripts, no card needed.
+[ScriptSea](/ai-script-generator) writes your script and scene-by-scene prompts for the model you use, whether that's Seedance, Kling, Veo or Omni Flash. [Try ScriptSea free](/register). You get 3 free scripts, no card needed.

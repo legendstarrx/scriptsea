@@ -183,4 +183,4 @@ No. Choose horizontal or vertical in the settings. Writing "9:16" in the prompt 
 
 ## Try ScriptSea free
 
-[ScriptSea](/ai-script-generator) turns your idea into a full script and scene-by-scene prompts for Veo, Kling, Seedance, Sora and more, timed to your script. [Try ScriptSea free](/register). You get 3 free scripts, no card needed.
+[ScriptSea](/ai-script-generator) turns your idea into a full script and scene-by-scene prompts for Veo, Kling, Seedance, Omni Flash and more, timed to your script. [Try ScriptSea free](/register). You get 3 free scripts, no card needed.

@@ -216,4 +216,4 @@ End your prompt with "No subtitles. No background music, only ambient and action
 
 ## Try ScriptSea free
 
-[ScriptSea](/ai-script-generator) turns your idea into a full script and scene-by-scene prompts for Seedance, Kling, Veo, Sora and more, timed to your script. [Try ScriptSea free](/register). You get 3 free scripts, no card needed.
+[ScriptSea](/ai-script-generator) turns your idea into a full script and scene-by-scene prompts for Seedance, Kling, Veo, Omni Flash and more, timed to your script. [Try ScriptSea free](/register). You get 3 free scripts, no card needed.

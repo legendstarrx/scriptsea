@@ -1,7 +1,7 @@
 ---
 title: "How to Write AI Video Prompts That Actually Work (With Examples)"
 slug: how-to-write-ai-video-prompts
-description: "A simple 6-part formula for AI video prompts that works in Veo, Kling, Seedance and Sora, with before-and-after examples you can copy."
+description: "A simple 6-part formula for AI video prompts that works in Veo, Kling, Seedance and Omni Flash, with before-and-after examples you can copy."
 date: 2026-11-24
 readTime: 8 min read
 heroImage: /blog/how-to-write-ai-video-prompts.webp
@@ -90,7 +90,7 @@ Pick one movement per shot. "Slow push-in while orbiting and tilting up" usually
 
 ### 6. Sound: say it out loud
 
-Models like Veo and Sora can generate audio with the video. If you don't describe it, you get whatever the model assumes, often generic music.
+Models like Veo, Kling and Omni Flash can generate audio with the video. If you don't describe it, you get whatever the model assumes, often generic music.
 
 Write a separate line for sound. Name the specific noises, and say if you don't want music. If someone speaks, put the exact words in quotes and say who says them.
 
@@ -131,7 +131,7 @@ The six parts work everywhere. What changes is the detail.
 - **Negative prompts:** some tools have a separate box for things you don't want, like "text, watermark, extra fingers". If there's no box, write the important ones at the end of your prompt in plain words.
 - **Reference images:** if the tool lets you attach a character or scene image, let the image carry the look and keep the text focused on action and camera.
 
-If you want a ready prompt shaped for one model, we have free generators for [Veo](/veo-prompt-generator), [Kling](/kling-prompt-generator), [Seedance](/seedance-prompt-generator) and [Sora](/sora-prompt-generator).
+If you want a ready prompt shaped for one model, we have free generators for [Veo](/veo-prompt-generator), [Kling](/kling-prompt-generator), [Seedance](/seedance-prompt-generator) and [Omni Flash](/omni-flash-prompt-generator).
 
 ## Common mistakes that ruin AI video clips
 
@@ -162,7 +162,7 @@ Simple ones work well: close-up, wide shot, low angle, push-in, pan, handheld. P
 
 Many models add signs, captions or fake logos when the scene seems to call for them. Add "no on-screen text, no captions, no words" to your prompt, ideally at both the start and the end.
 
-### Can I use the same prompt in Veo, Kling and Sora?
+### Can I use the same prompt in Veo, Kling and Seedance?
 
 Mostly, yes. The six parts work across models. Adjust the length of the action to match the clip length each model makes, and drop the audio line if the model doesn't generate sound.
 

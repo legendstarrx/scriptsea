@@ -194,4 +194,4 @@ Save the character as an element or attach the same reference image to every cli
 
 ## Try ScriptSea free
 
-[ScriptSea](/ai-script-generator) turns your idea into a full script and scene-by-scene prompts for Kling, Veo, Seedance, Sora and more, timed to your script. [Try ScriptSea free](/register). You get 3 free scripts, no card needed.
+[ScriptSea](/ai-script-generator) turns your idea into a full script and scene-by-scene prompts for Kling, Veo, Seedance, Omni Flash and more, timed to your script. [Try ScriptSea free](/register). You get 3 free scripts, no card needed.
