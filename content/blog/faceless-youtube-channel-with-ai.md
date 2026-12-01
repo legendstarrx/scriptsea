@@ -3,6 +3,7 @@ title: "How to Start a Faceless YouTube Channel With AI (and Still Get Monetized
 slug: faceless-youtube-channel-with-ai
 description: "A step-by-step guide to starting a faceless YouTube channel with AI tools, and how to stay clear of YouTube's rules on repetitive, mass-produced content."
 date: 2026-11-24
+updated: 2026-12-01
 readTime: 9 min read
 heroImage: /blog/faceless-youtube-channel-with-ai.webp
 heroAlt: "A faceless YouTube channel page with a headphones icon instead of a face and a grid of history video thumbnails"
@@ -106,7 +107,7 @@ Give the channel a recognisable format: a consistent intro style, thumbnail look
 
 ## Step 6: Know the monetization bar
 
-To join the YouTube Partner Program and earn ad revenue, you need 1,000 subscribers plus either 4,000 public watch hours in the last 12 months or 10 million Shorts views in the last 90 days. Then your channel goes through a review, and that review is where inauthentic content gets caught.
+To join the YouTube Partner Program and earn ad revenue today, you need 1,000 subscribers plus either 4,000 public watch hours in the last 12 months or 10 million Shorts views in the last 90 days. YouTube has announced that from February 1, 2027, new channels will need either 8,000 qualified watch hours in the last 365 days or 20 million qualified Shorts views in the last 90 days, and Shorts revenue sharing will need 10 million qualified Shorts views every 90 days. Either way, your channel goes through a review, and that review is where inauthentic content gets caught.
 
 Before you apply, look at your channel the way a reviewer would. Open five random videos. Do they each have a real script, a clear point and something you added? Or do they look like the same video with the words swapped? Fix the second kind before you apply.
 
