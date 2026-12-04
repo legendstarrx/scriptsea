@@ -66,16 +66,6 @@ export default function Register() {
       setSuccess('Creating your account...');
       const signupResult = await signup(formData.email, formData.password, formData.fullName);
 
-      try {
-        fetch('/api/subscribe', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ email: formData.email, name: formData.fullName })
-        });
-      } catch (newsletterError) {
-        console.error('Newsletter subscription error:', newsletterError);
-      }
-
       if (signupResult?.hasSession) {
         setSuccess('Account created! Taking you in...');
         await router.replace(next || '/generate');
@@ -182,6 +172,7 @@ export default function Register() {
             <Link href="/terms" className="underline hover:text-zinc-600">Terms of Service</Link>
             {' '}and{' '}
             <Link href="/privacy" className="underline hover:text-zinc-600">Privacy Policy</Link>.
+            {' '}We&apos;ll send a few emails to help you get started. Unsubscribe anytime.
           </p>
         </form>
       </AuthLayout>

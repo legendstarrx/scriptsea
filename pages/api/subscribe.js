@@ -1,42 +1,53 @@
-const MAILERLITE_API_TOKEN = 'eyJ0eXAiOiJKV1QiLCJhbGciOiJSUzI1NiJ9.eyJhdWQiOiI0IiwianRpIjoiYTQ5NzBiY2Y3MTI1OTNhNzE1NjAxMDUzYWM3NDUzZTIzZmEwZTY0NTgyMDE1Nzg0YWFjMGI0ZWEzYzIzOWEyZTM5YWY2MWU5OTVhYTcwNzUiLCJpYXQiOjE3NDU4NDgwMzYuOTc3MDE2LCJuYmYiOjE3NDU4NDgwMzYuOTc3MDIsImV4cCI6NDkwMTUyMTYzNi45NjkyODksInN1YiI6IjE0OTY5MzciLCJzY29wZXMiOltdfQ.N9Wk5ph7Q6AilinPZaXftFKuY4fwzZ81AcYLqtmJX1tyCaF1CKPd-Hc2HzYCbGaSowlKqXjH6jmh_9K6TjuaXedNmJ8mE7MAy17oCRI14sbaACYn2roTHPltXF6SnfgjVN6o5SO6xugAAlhkA6x-REokYzx8gE8wOJKHBjdirzwuAYtNj3s4sR9iTq5FSiAIbLUCKDiz5LQIAfFzc48xuTr6XBmKx0iMjIEd5kWQYeVFuZjYjwvzEbDBHTVpMPzR1nuZeyFp_EIsR6RsLIog53evtSOv6QF-RF8ESDiRBXrhHOgNt242r2vB1qy0VYQ5V9AQs1jtIYSDAUczS6d3LEYAuavAzt7vFs5bJhSPORi3zOSYr71Hq68uok9IiTj8n72sFM2KUOc2QJjb3x-wyh3Hw3gjrJB2DjODeJYHm3uPTZwBS3R1m9ipzXF9tWaiPrL8B8pU9t31s9WBf7f9o2ELHJalytpGSgCKQtkEMmWJpklIoBMKj6rRZCv5DKsvHYPqUOzf1bLDyemkkB55GmoMpF5hfYB5itqYVJvleSx-05gm5259PkaSSPkVwVt6hu6aK5r5gen-udGekoizZ-wp605UIj_vegkoHUHMfR7amjhCjcGlMZqm2iOVf-QmXQ4hNU0djZUP_Ea0jbYpJIBFZLL-34aRWNY_26DzzAc';
+import { requireUser } from '../../lib/server/usage';
 
+// Adds a newly signed-up user (Google or email) to the Sender list, which starts
+// the welcome emails. Needs SENDER_API_TOKEN in Vercel; without it this does nothing.
+// SENDER_GROUP_ID is the "ScriptSea users" group in Sender (defaults to eVkw45).
+//
+// Only accounts created on or after NEWSLETTER_START are added: older users signed
+// up before the sign-up page mentioned these emails.
+const NEWSLETTER_START = new Date('2026-12-05T00:00:00Z');
+
+/**
+ * POST /api/subscribe   (signed-in users only, no body needed)
+ * Always answers 204 so it can never break sign-in.
+ */
 export default async function handler(req, res) {
-  if (req.method !== 'POST') {
-    return res.status(405).json({ error: 'Method not allowed' });
-  }
+  res.setHeader('Cache-Control', 'no-store');
+  if (req.method !== 'POST') return res.status(405).end();
 
-  const { email, name } = req.body;
-
-  if (!email) {
-    return res.status(400).json({ error: 'Email is required' });
-  }
+  const token = process.env.SENDER_API_TOKEN;
+  if (!token) return res.status(204).end();
 
   try {
-    const response = await fetch('https://connect.mailerlite.com/api/subscribers', {
+    const user = await requireUser(req);
+    if (!user?.email) return res.status(204).end();
+    if (user.created_at && new Date(user.created_at) < NEWSLETTER_START) return res.status(204).end();
+
+    const meta = user.user_metadata || {};
+    const fullName = String(meta.display_name || meta.full_name || meta.name || '').trim();
+    const firstname = fullName ? fullName.split(/\s+/)[0] : '';
+
+    const response = await fetch('https://api.sender.net/v2/subscribers', {
       method: 'POST',
       headers: {
+        Authorization: `Bearer ${token}`,
         'Content-Type': 'application/json',
-        'Authorization': `Bearer ${MAILERLITE_API_TOKEN}`
+        Accept: 'application/json',
       },
       body: JSON.stringify({
-        email: email,
-        fields: {
-          name: name || email.split('@')[0]
-        },
-        groups: ['89127161808615425']
-      })
+        email: user.email,
+        ...(firstname ? { firstname } : {}),
+        groups: [process.env.SENDER_GROUP_ID || 'eVkw45'],
+        trigger_automation: true,
+      }),
     });
-
-    const data = await response.json();
-
     if (!response.ok) {
-      console.error('MailerLite error:', data);
-      return res.status(response.status).json(data);
+      const body = await response.text().catch(() => '');
+      console.error('Sender subscribe failed:', response.status, body.slice(0, 300));
     }
-
-    return res.status(200).json(data);
-  } catch (error) {
-    console.error('Error:', error);
-    return res.status(500).json({ error: 'Internal server error' });
+  } catch (err) {
+    console.error('Sender subscribe error:', err?.message || err);
   }
-} 
+  return res.status(204).end();
+}

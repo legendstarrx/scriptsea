@@ -87,6 +87,7 @@ export default function Login() {
         )}
 
         <GoogleButton onClick={handleGoogleSignIn} disabled={isLoading}>Continue with Google</GoogleButton>
+        <p className="mt-2 text-center text-xs text-zinc-400">New to ScriptSea? Google creates your free account. We&apos;ll send a few emails to help you get started. Unsubscribe anytime.</p>
         <OrDivider />
 
         <form onSubmit={handleSubmit} className="space-y-5">

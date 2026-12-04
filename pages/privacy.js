@@ -54,7 +54,8 @@ export default function PrivacyPage() {
                 <li>To create and manage your ScriptSea account.</li>
                 <li>To generate AI-powered scripts on your behalf using the inputs you provide.</li>
                 <li>To process subscription payments and manage your plan.</li>
-                <li>To send you important service communications (e.g., billing receipts, account security alerts). We do not send marketing emails without your consent.</li>
+                <li>To send you important service communications (e.g., billing receipts, account security alerts).</li>
+                <li>To send you a few emails after you sign up that help you get started, and occasional product updates and tips. Every one of these emails has an unsubscribe link, and you can stop them at any time.</li>
                 <li>To analyse aggregate usage and improve the product.</li>
                 <li>To comply with legal obligations and protect our rights.</li>
               </ul>

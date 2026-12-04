@@ -31,6 +31,16 @@ function writeCache(profile) {
 // Mappers
 // ---------------------------------------------------------------------------
 
+// Add the user to the email list once per browser (the server skips old accounts).
+function subscribeOnce(accessToken, uid) {
+  if (!accessToken || !uid || typeof window === 'undefined') return;
+  const key = `ss_nl_${uid}`;
+  try { if (localStorage.getItem(key)) return; } catch (_e) { return; }
+  fetch('/api/subscribe', { method: 'POST', headers: { Authorization: `Bearer ${accessToken}` } })
+    .then((r) => { if (r.ok) { try { localStorage.setItem(key, '1'); } catch (_e) { /* ignore */ } } })
+    .catch(() => {});
+}
+
 function mapProfile(row = {}) {
   const rawSub = String(row.subscription || '').toLowerCase().trim();
   const isNonPaid = !rawSub || rawSub === 'free' || rawSub === 'starter';
@@ -191,6 +201,7 @@ export function AuthProvider({ children }) {
         lastProfileAt.current = Date.now();
         const mapped = mapProfile(row);
         applyProfile(mapped);
+        subscribeOnce(accessToken, mapped.id);
         return mapped;
       }
       return null;
