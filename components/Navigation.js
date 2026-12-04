@@ -41,7 +41,11 @@ export default function Navigation() {
           fontSize: '1.5rem',
           fontWeight: 'bold',
           flexShrink: 0,
+          display: 'flex',
+          alignItems: 'center',
+          gap: '10px',
         }}>
+          <img src="/favicon.svg" alt="" width={32} height={32} style={{ borderRadius: '8px', display: 'block' }} />
           ScriptSea
         </Link>
 

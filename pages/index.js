@@ -3,6 +3,7 @@ import Link from 'next/link';
 import Navigation from '../components/Navigation';
 import Footer from '../components/Footer';
 import SEO from '../components/SEO';
+import Icon from '../components/ui/Icon';
 import AudienceSwitch from '../components/home/AudienceSwitch';
 import SeeWhatYouGet from '../components/home/SeeWhatYouGet';
 import { useAuthRedirect } from '../hooks/useAuthRedirect';
@@ -10,7 +11,7 @@ import { organizationJsonLd, websiteJsonLd, softwareJsonLd, faqJsonLd } from '..
 
 const TITLE = 'ScriptSea: AI Script Generator & AI Video Prompt Generator';
 const DESCRIPTION =
-  'Free AI script generator for TikTok, Reels and YouTube. Get viral scripts, or ads from just a product link, then video prompts for Seedance, Kling, Veo and Sora.';
+  'Free AI script generator for TikTok, Reels and YouTube. Get viral scripts, or ads from just a product link, then video prompts for Seedance, Kling, Veo and Omni Flash.';
 
 // Models with a dedicated page link to it; the rest are shown as plain chips.
 const MODELS = [
@@ -23,10 +24,10 @@ const MODELS = [
 ];
 
 const FAQS = [
-  { q: 'What is ScriptSea?', a: 'ScriptSea is an AI script generator, ad script writer and AI video prompt generator in one. Type an idea or paste a product link, get a viral script or an ad that sells, then turn it into clip-by-clip prompts for AI video models like Seedance, Kling, Omni Flash, Veo and Sora.' },
+  { q: 'What is ScriptSea?', a: 'ScriptSea is an AI script generator, ad script writer and AI video prompt generator in one. Type an idea or paste a product link, get a viral script or an ad that sells, then turn it into clip-by-clip prompts for AI video models like Seedance, Kling, Omni Flash and Veo.' },
   { q: 'Can it write an ad from just my website?', a: 'Yes. Paste your product page link and ScriptSea reads it for the product, price, offer and real reviews, then writes the ad, three extra hooks to test and the on-screen text. It shows you exactly which facts it used, and it never makes up reviews or discounts.' },
   { q: 'How is this different from ChatGPT?', a: 'ChatGPT is a general chatbot. You have to tell it what to do, then fix what it gives you. ScriptSea is built only for video. Scripts open with a hook and fit your video length to the word. Video prompts keep the same character in every scene and use camera and light the way video models understand.' },
-  { q: 'Which AI video models do the prompts work with?', a: 'Seedance 2.5 and 2.0, Kling 4.0, Omni Flash, Veo 3.1, Sora 2 and tools like Higgsfield. Pick your model and every clip is sized to the lengths it supports and timed to your voiceover. They also work in any other text-to-video model.' },
+  { q: 'Which AI video models do the prompts work with?', a: 'Seedance 2.5 and 2.0, Kling 4.0, Omni Flash, Veo 3.1 and tools like Higgsfield. Pick your model and every clip is sized to the lengths it supports and timed to your voiceover. They also work in any other text-to-video model.' },
   { q: 'Do I need to know prompt engineering?', a: 'No. That is the whole point. Type your idea or paste your script, and ScriptSea handles the character, camera, lighting, style and pacing.' },
   { q: 'Can I try it for free?', a: 'Yes. You get 3 free scripts when you sign up, no card needed. After that, Pro is $4.99 a week for 15 scripts or $19.99 a month for 60, and unlocks video prompts too.' },
   { q: 'What makes the scripts go viral?', a: 'Every script opens with a hook, fits your video length to the word, and cuts anything that does not keep people watching. It is written the way people talk, not the way people write.' },
@@ -85,7 +86,7 @@ export default function Home() {
               fontSize: 'clamp(1rem, 2.2vw, 1.18rem)', color: '#555', lineHeight: 1.7,
               maxWidth: '640px', margin: '0 auto 32px',
             }}>
-              Type one line, or just paste your product link. Get a script or an ad people can&apos;t scroll past, then video prompts timed to every word for Seedance, Kling, Veo and Sora. A creative strategist, copywriter and video director for less than a coffee a week.
+              Type one line, or just paste your product link. Get a script or an ad people can&apos;t scroll past, then video prompts timed to every word for Seedance, Kling, Veo and Omni Flash. A creative strategist, copywriter and video director for less than a coffee a week.
             </p>
 
             <div style={{ display: 'flex', flexDirection: 'column', gap: '12px', alignItems: 'center' }}>
@@ -136,15 +137,15 @@ export default function Home() {
             <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))', gap: '24px', textAlign: 'left' }}>
               {[
                 {
-                  step: '01', icon: '💡', title: 'Drop In an Idea or a Link',
+                  step: '01', icon: 'link', title: 'Drop In an Idea or a Link',
                   desc: 'One line about your video, or your product page link. That’s it. We work out the rest.',
                 },
                 {
-                  step: '02', icon: '🎬', title: 'Get a Script That Sells',
+                  step: '02', icon: 'script', title: 'Get a Script That Sells',
                   desc: 'A viral script or an ad that converts. Hook first, no filler, the exact length, and it sounds like a real person.',
                 },
                 {
-                  step: '03', icon: '✦', title: 'Get Prompts Timed to the Second',
+                  step: '03', icon: 'clapper', title: 'Get Prompts Timed to the Second',
                   desc: 'One click turns it into clip-by-clip video prompts that match your voiceover exactly. Paste, generate, post.',
                 },
               ].map((s, i) => (
@@ -155,7 +156,7 @@ export default function Home() {
                     borderRadius: '50%', display: 'flex', alignItems: 'center', justifyContent: 'center',
                     fontSize: '0.8rem', fontWeight: 700, boxShadow: '0 4px 12px rgba(255,51,102,0.3)',
                   }}>{s.step}</div>
-                  <div style={{ fontSize: '1.6rem', marginBottom: '12px' }}>{s.icon}</div>
+                  <div style={iconTile}><Icon name={s.icon} className="h-5 w-5" /></div>
                   <h3 style={{ fontSize: '1.15rem', fontWeight: 700, color: '#111', marginBottom: '8px' }}>{s.title}</h3>
                   <p style={{ color: '#666', lineHeight: 1.65, fontSize: '0.95rem' }}>{s.desc}</p>
                 </div>
@@ -197,12 +198,12 @@ export default function Home() {
                 <h3 style={{ fontSize: '1.3rem', fontWeight: 700, color: '#111', marginBottom: '12px' }}>
                   AI Scripts That Actually Go Viral
                 </h3>
-                <ul style={{ color: '#555', lineHeight: 2, fontSize: '0.93rem', paddingLeft: '18px', margin: 0 }}>
-                  <li>Stops the scroll in the first line</li>
-                  <li>Exact length, 15 seconds up to 60 minutes</li>
-                  <li>One line is enough. Format and tone on auto</li>
-                  <li>Copy the style of any YouTube or TikTok video</li>
-                  <li>Export to PDF or Word in one click</li>
+                <ul style={checkList}>
+                  <li style={checkItem}><Icon name="check" className="mt-1 h-4 w-4 shrink-0 text-brand-500" strokeWidth={3} /><span>Stops the scroll in the first line</span></li>
+                  <li style={checkItem}><Icon name="check" className="mt-1 h-4 w-4 shrink-0 text-brand-500" strokeWidth={3} /><span>Exact length, 15 seconds up to 60 minutes</span></li>
+                  <li style={checkItem}><Icon name="check" className="mt-1 h-4 w-4 shrink-0 text-brand-500" strokeWidth={3} /><span>One line is enough. Format and tone on auto</span></li>
+                  <li style={checkItem}><Icon name="check" className="mt-1 h-4 w-4 shrink-0 text-brand-500" strokeWidth={3} /><span>Copy the style of any YouTube or TikTok video</span></li>
+                  <li style={checkItem}><Icon name="check" className="mt-1 h-4 w-4 shrink-0 text-brand-500" strokeWidth={3} /><span>Export to PDF or Word in one click</span></li>
                 </ul>
                 <Link href="/ai-script-generator" style={{ display: 'inline-block', marginTop: '16px', color: '#FF3366', fontWeight: 600, fontSize: '0.92rem', textDecoration: 'none' }}>
                   See the AI script generator →
@@ -222,12 +223,12 @@ export default function Home() {
                 <h3 style={{ fontSize: '1.3rem', fontWeight: 700, color: '#111', marginBottom: '12px' }}>
                   Paste a Link. Get an Ad That Sells.
                 </h3>
-                <ul style={{ color: '#555', lineHeight: 2, fontSize: '0.93rem', paddingLeft: '18px', margin: 0 }}>
-                  <li>We read your product page, price, offer and reviews</li>
-                  <li>UGC and video ads from 15 seconds to 2 minutes</li>
-                  <li>3 extra hooks to test, plus on-screen text</li>
-                  <li>Real proof only. Never made-up reviews</li>
-                  <li>Written like a creative strategist would</li>
+                <ul style={checkList}>
+                  <li style={checkItem}><Icon name="check" className="mt-1 h-4 w-4 shrink-0 text-brand-500" strokeWidth={3} /><span>We read your product page, price, offer and reviews</span></li>
+                  <li style={checkItem}><Icon name="check" className="mt-1 h-4 w-4 shrink-0 text-brand-500" strokeWidth={3} /><span>UGC and video ads from 15 seconds to 2 minutes</span></li>
+                  <li style={checkItem}><Icon name="check" className="mt-1 h-4 w-4 shrink-0 text-brand-500" strokeWidth={3} /><span>3 extra hooks to test, plus on-screen text</span></li>
+                  <li style={checkItem}><Icon name="check" className="mt-1 h-4 w-4 shrink-0 text-brand-500" strokeWidth={3} /><span>Real proof only. Never made-up reviews</span></li>
+                  <li style={checkItem}><Icon name="check" className="mt-1 h-4 w-4 shrink-0 text-brand-500" strokeWidth={3} /><span>Written like a creative strategist would</span></li>
                 </ul>
                 <Link href="/ugc-ad-script-generator" style={{ display: 'inline-block', marginTop: '16px', color: '#FF3366', fontWeight: 600, fontSize: '0.92rem', textDecoration: 'none' }}>
                   See the ad script generator →
@@ -243,12 +244,12 @@ export default function Home() {
                 <h3 style={{ fontSize: '1.3rem', fontWeight: 700, color: '#111', marginBottom: '12px' }}>
                   Turn Any Script into AI Video
                 </h3>
-                <ul style={{ color: '#555', lineHeight: 2, fontSize: '0.93rem', paddingLeft: '18px', margin: 0 }}>
-                  <li>Clips timed to your voiceover, second for second</li>
-                  <li>Talking clips plus B-roll, cut like a real editor</li>
-                  <li>Same character and look in every clip</li>
-                  <li>Built for Seedance, Kling, Omni Flash, Veo & Sora</li>
-                  <li>UGC, B-roll, or 5 animation styles</li>
+                <ul style={checkList}>
+                  <li style={checkItem}><Icon name="check" className="mt-1 h-4 w-4 shrink-0 text-brand-500" strokeWidth={3} /><span>Clips timed to your voiceover, second for second</span></li>
+                  <li style={checkItem}><Icon name="check" className="mt-1 h-4 w-4 shrink-0 text-brand-500" strokeWidth={3} /><span>Talking clips plus B-roll, cut like a real editor</span></li>
+                  <li style={checkItem}><Icon name="check" className="mt-1 h-4 w-4 shrink-0 text-brand-500" strokeWidth={3} /><span>Same character and look in every clip</span></li>
+                  <li style={checkItem}><Icon name="check" className="mt-1 h-4 w-4 shrink-0 text-brand-500" strokeWidth={3} /><span>Built for Seedance, Kling, Omni Flash & Veo</span></li>
+                  <li style={checkItem}><Icon name="check" className="mt-1 h-4 w-4 shrink-0 text-brand-500" strokeWidth={3} /><span>UGC, B-roll, or 5 animation styles</span></li>
                 </ul>
                 <Link href="/ai-video-prompt-generator" style={{ display: 'inline-block', marginTop: '16px', color: '#FF3366', fontWeight: 600, fontSize: '0.92rem', textDecoration: 'none' }}>
                   See the AI video prompt generator →
@@ -268,15 +269,15 @@ export default function Home() {
 
             <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 1fr))', gap: '20px', textAlign: 'left' }}>
               {[
-                { icon: '⚡', title: '60 Seconds, Not 2 Hours', desc: 'Writing a script, an ad and every prompt by hand takes hours. Here it takes a minute. Spend the time posting.' },
-                { icon: '🧠', title: 'A Creative Strategist on Call', desc: 'Hooks, angles, proof, objections, calls to action. The thinking agencies charge thousands for, done in seconds.' },
-                { icon: '🔗', title: 'Just Paste Your Link', desc: 'No brief to write. Drop your product page and we pull the product, price, offer and real reviews for you.' },
-                { icon: '🎯', title: 'Made to Be Watched', desc: 'Hooks that stop the scroll. Fast cuts right where viewers usually leave. Nothing that makes people swipe.' },
-                { icon: '🧍', title: 'Same Face, Perfect Timing', desc: 'Every clip matches your voiceover to the second, with the same character, props and look all the way through.' },
-                { icon: '🌍', title: 'Any Niche, Any Culture', desc: 'Islamic content, gaming, fitness, fashion, tech, education, product ads. It fits your world, not the other way around.' },
+                { icon: 'zap', title: '60 Seconds, Not 2 Hours', desc: 'Writing a script, an ad and every prompt by hand takes hours. Here it takes a minute. Spend the time posting.' },
+                { icon: 'sparkles', title: 'A Creative Strategist on Call', desc: 'Hooks, angles, proof, objections, calls to action. The thinking agencies charge thousands for, done in seconds.' },
+                { icon: 'link', title: 'Just Paste Your Link', desc: 'No brief to write. Drop your product page and we pull the product, price, offer and real reviews for you.' },
+                { icon: 'eye', title: 'Made to Be Watched', desc: 'Hooks that stop the scroll. Fast cuts right where viewers usually leave. Nothing that makes people swipe.' },
+                { icon: 'clock', title: 'Same Face, Perfect Timing', desc: 'Every clip matches your voiceover to the second, with the same character, props and look all the way through.' },
+                { icon: 'palette', title: 'Any Niche, Any Culture', desc: 'Islamic content, gaming, fitness, fashion, tech, education, product ads. It fits your world, not the other way around.' },
               ].map((f, i) => (
                 <div key={i} style={{ padding: '24px', background: '#fafafa', borderRadius: '16px' }}>
-                  <div style={{ fontSize: '1.4rem', marginBottom: '10px' }}>{f.icon}</div>
+                  <div style={{ ...iconTile, marginBottom: '14px' }}><Icon name={f.icon} className="h-5 w-5" /></div>
                   <h3 style={{ fontSize: '1rem', fontWeight: 700, color: '#111', marginBottom: '6px' }}>{f.title}</h3>
                   <p style={{ color: '#666', fontSize: '0.9rem', lineHeight: 1.6, margin: 0 }}>{f.desc}</p>
                 </div>
@@ -320,7 +321,7 @@ export default function Home() {
                 }}>
                   <div style={{ padding: '18px 20px', display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '12px' }}>
                     <h3 style={{ fontSize: '1rem', color: '#222', fontWeight: 600, margin: 0 }}>{faq.q}</h3>
-                    <div style={{ color: '#FF3366', transform: openFaq === i ? 'rotate(180deg)' : 'rotate(0)', transition: 'transform 0.3s', flexShrink: 0 }}>▼</div>
+                    <div style={{ color: '#FF3366', transform: openFaq === i ? 'rotate(180deg)' : 'rotate(0)', transition: 'transform 0.3s', flexShrink: 0, display: 'flex' }}><Icon name="chevronDown" className="h-5 w-5" strokeWidth={2.5} /></div>
                   </div>
                   <div style={{
                     padding: openFaq === i ? '0 20px 18px' : '0 20px',
@@ -368,3 +369,11 @@ export default function Home() {
     </div>
   );
 }
+
+// Line-icon tile and check list used across the homepage (replaces emoji/text symbols).
+const iconTile = {
+  width: '44px', height: '44px', borderRadius: '12px', background: '#FFE5EC', color: '#FF3366',
+  display: 'flex', alignItems: 'center', justifyContent: 'center', marginBottom: '16px',
+};
+const checkList = { listStyle: 'none', padding: 0, margin: 0, color: '#555', fontSize: '0.93rem' };
+const checkItem = { display: 'flex', gap: '10px', alignItems: 'flex-start', lineHeight: 1.6, marginBottom: '8px' };

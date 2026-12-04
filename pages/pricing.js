@@ -3,6 +3,7 @@ import Link from 'next/link';
 import Navigation from '../components/Navigation';
 import Footer from '../components/Footer';
 import SEO from '../components/SEO';
+import Icon from '../components/ui/Icon';
 import { useAuth } from '../context/AuthContext';
 import { softwareJsonLd, faqJsonLd } from '../lib/seo';
 
@@ -109,15 +110,16 @@ export default function PricingPage() {
                 <ul style={{ listStyle: 'none', padding: 0, margin: '0 0 24px', flex: 1 }}>
                   {p.features.map((f) => (
                     <li key={f} style={{ display: 'flex', gap: '10px', color: '#444', fontSize: '0.93rem', lineHeight: 1.5, marginBottom: '8px' }}>
-                      <span style={{ color: '#FF3366', fontWeight: 800 }}>✓</span>{f}
+                      <Icon name="check" className="mt-0.5 h-4 w-4 shrink-0 text-brand-500" strokeWidth={3} />{f}
                     </li>
                   ))}
                 </ul>
                 <Link href={p.price === '$0' ? href : paidHref} style={{
                   display: 'block', textAlign: 'center', textDecoration: 'none', fontWeight: 700,
                   padding: '14px', borderRadius: '12px',
-                  background: p.featured ? 'linear-gradient(135deg,#FF3366,#ff6b8a)' : '#FFE5EC',
+                  background: p.featured ? 'linear-gradient(135deg,#FF3366,#ff6b8a)' : p.price === '$0' ? '#FFE5EC' : '#fff',
                   color: p.featured ? '#fff' : '#FF3366',
+                  border: p.featured || p.price === '$0' ? 'none' : '2px solid #FF3366',
                 }}>
                   {p.cta} →
                 </Link>

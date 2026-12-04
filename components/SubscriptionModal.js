@@ -148,7 +148,7 @@ const SubscriptionModal = ({ isOpen, onClose, userProfile, reason = null }) => {
     return (
       <Modal onClose={onClose} size="md" labelledBy="sub-title">
         <div className="p-6 sm:p-8">
-          {reason === 'limit' && <LimitBanner isPro />}
+          {reason === 'limit' && <div className="mt-6"><LimitBanner isPro /></div>}
           <Badge tone="zinc">Current plan: Pro Weekly</Badge>
           <h2 id="sub-title" className="mt-3 text-2xl font-bold text-zinc-950">Pay less every month</h2>
           <p className="mt-2 text-zinc-500">Monthly gives you 60 scripts for $19.99. Weekly works out to about $21.60 a month for 15 a week.</p>
@@ -198,8 +198,8 @@ const SubscriptionModal = ({ isOpen, onClose, userProfile, reason = null }) => {
         </div>
 
         <div className="p-6 sm:p-8">
-          {reason === 'limit' && <LimitBanner isPro={false} />}
-          {reason === 'export' && <ExportBanner />}
+          {reason === 'limit' && <div className="mt-6"><LimitBanner isPro={false} /></div>}
+          {reason === 'export' && <div className="mt-6"><ExportBanner /></div>}
           <div className="space-y-5 pt-2">
             <PlanCard plan="monthly" featured cta="Get Pro Monthly" loading={loadingPlan === 'monthly'} onSelect={() => handleUpgrade('monthly')} />
             <PlanCard plan="weekly" cta="Get Pro Weekly" loading={loadingPlan === 'weekly'} onSelect={() => handleUpgrade('weekly')} />

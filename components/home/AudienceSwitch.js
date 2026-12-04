@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import Link from 'next/link';
+import Icon from '../ui/Icon';
 
 // Two paths: creators go to the script writer, business owners go straight to Ad Scripts.
 const AD_SIGNUP = `/register?next=${encodeURIComponent('/generate?tab=ads')}`;
@@ -81,12 +82,12 @@ export default function AudienceSwitch() {
 
           {path === 'product' ? (
             <div style={{ background: '#fafafa', borderRadius: '20px', padding: '24px', border: '2px solid #f0f0f0' }}>
-              <p style={{ margin: '0 0 4px', fontWeight: 700, color: '#111', fontSize: '1rem' }}>✓ What we used from your site</p>
+              <p style={{ margin: '0 0 4px', fontWeight: 700, color: '#111', fontSize: '1rem', display: 'flex', alignItems: 'center', gap: '8px' }}><Icon name="shield" className="h-4 w-4 text-emerald-500" /> What we used from your site</p>
               <p style={{ margin: '0 0 16px', color: '#888', fontSize: '0.85rem' }}>Every ad shows the facts it took from your page, so you can check them before it runs. No made-up reviews or discounts.</p>
               <ul style={{ listStyle: 'none', padding: 0, margin: 0 }}>
                 {FACTS.map((f) => (
                   <li key={f} style={{ display: 'flex', gap: '10px', alignItems: 'flex-start', padding: '10px 12px', background: '#fff', borderRadius: '12px', marginBottom: '8px', fontSize: '0.92rem', color: '#333' }}>
-                    <span style={{ color: '#10b981', fontWeight: 800 }}>✓</span> {f}
+                    <Icon name="check" className="mt-0.5 h-4 w-4 shrink-0 text-emerald-500" strokeWidth={3} /> {f}
                   </li>
                 ))}
               </ul>
@@ -97,7 +98,7 @@ export default function AudienceSwitch() {
               <p style={{ margin: '0 0 12px', fontWeight: 700, color: '#111', fontSize: '1rem' }}>Built for how you post</p>
               {['TikTok, Reels and Shorts, 15 to 60 seconds', 'Long YouTube videos up to 60 minutes', 'Faceless channels with AI visuals in every scene'].map((t) => (
                 <div key={t} style={{ display: 'flex', gap: '10px', padding: '10px 12px', background: '#fff', borderRadius: '12px', marginBottom: '8px', fontSize: '0.92rem', color: '#333' }}>
-                  <span style={{ color: '#FF3366', fontWeight: 800 }}>✦</span> {t}
+                  <Icon name="check" className="mt-0.5 h-4 w-4 shrink-0 text-brand-500" strokeWidth={3} /> {t}
                 </div>
               ))}
             </div>

@@ -72,11 +72,12 @@ const Footer = () => {
           }}
         >
           <div>
-            <Link href="/" style={{ color: '#FF3366', fontSize: '1.3rem', fontWeight: 800, textDecoration: 'none' }}>
+            <Link href="/" style={{ color: '#FF3366', fontSize: '1.3rem', fontWeight: 800, textDecoration: 'none', display: 'inline-flex', alignItems: 'center', gap: '8px' }}>
+              <img src="/favicon.svg" alt="" width={28} height={28} style={{ borderRadius: '7px', display: 'block' }} />
               ScriptSea
             </Link>
             <p style={{ color: '#888', fontSize: '.88rem', lineHeight: 1.6, margin: '8px 0 0', maxWidth: '240px' }}>
-              Viral video scripts and AI video prompts for Seedance, Kling, Veo and Sora. In seconds.
+              Viral video scripts and AI video prompts for Seedance, Kling, Veo and Omni Flash. In seconds.
             </p>
           </div>
           <Column title="Tools" links={TOOL_LINKS} />
