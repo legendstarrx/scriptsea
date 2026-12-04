@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { useAuth } from '../context/AuthContext';
 import { hasProAccess } from '../utils/subscription';
 import { Alert, Badge, Button, Icon, Modal, cx } from './ui';
+import { track } from '../lib/app/track';
 
 const WHATSAPP_NUMBER = '+447474762495';
 const WHATSAPP_URL = `https://wa.me/${WHATSAPP_NUMBER.replace('+', '')}`;
@@ -90,6 +91,7 @@ const SubscriptionModal = ({ isOpen, onClose, userProfile, reason = null }) => {
     try {
       setLoadingPlan(plan);
       setError('');
+      track('checkout_started', { plan });
       const response = await fetch('/api/create-payment', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },

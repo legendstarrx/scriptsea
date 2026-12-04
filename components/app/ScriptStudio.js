@@ -7,6 +7,7 @@ import { generateScript } from '../../lib/app/aiClient';
 import { looksLikeVideoLink, resolveVideoLink } from '../../lib/app/videoLink';
 import { countWords, exportScriptPDF, exportScriptWord, parseScript, readTime, scriptToPlainText } from '../../lib/app/scriptText';
 import { useSpeechInput } from '../../lib/app/useSpeechInput';
+import { track } from '../../lib/app/track';
 
 const SHORT_LENGTHS = [{ val: '15 sec', label: '15s' }, { val: '30 sec', label: '30s' }, { val: '60 sec', label: '60s' }];
 // UGC story ads often run 90s-2min on Facebook and YouTube.
@@ -327,6 +328,7 @@ export default function ScriptStudio({ mode = 'viral', isProUser, onUpgrade, onS
       await navigator.clipboard.writeText(text);
       setCopied(key);
       toast.success(label);
+      track('script_copied', { what: String(key).split('-')[0], pro: Boolean(isProUser) });
       setTimeout(() => setCopied(null), 2000);
     } catch {
       toast.error('Could not copy. Please try again.');
@@ -654,7 +656,7 @@ export default function ScriptStudio({ mode = 'viral', isProUser, onUpgrade, onS
                   </Button>
                   <div className="relative" ref={exportRef}>
                     <Button variant="secondary" icon={isProUser ? 'download' : 'lock'} iconRight="chevronDown"
-                      onClick={() => (isProUser ? setExportOpen((o) => !o) : onUpgrade())}>
+                      onClick={() => { if (isProUser) setExportOpen((o) => !o); else { track('export_locked_click'); onUpgrade('export'); } }}>
                       Export
                     </Button>
                     {exportOpen && (

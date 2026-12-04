@@ -4,6 +4,7 @@ import { toast } from 'react-hot-toast';
 import SEO from '../components/SEO';
 import ProtectedRoute, { FullPageSpinner } from '../components/ProtectedRoute';
 import SubscriptionModal from '../components/SubscriptionModal';
+import { track } from '../lib/app/track';
 import AppShell from '../components/app/AppShell';
 import ScriptStudio from '../components/app/ScriptStudio';
 import PromptStudio from '../components/app/PromptStudio';
@@ -239,13 +240,14 @@ export default function Generate() {
 
   // Coming from a paid button on the pricing page (/generate?upgrade=1): open the plans.
   useEffect(() => {
-    if (router.isReady && router.query.upgrade) setShowSubscriptionModal(true);
+    if (router.isReady && router.query.upgrade) { setShowSubscriptionModal(true); track('upgrade_opened', { reason: 'pricing' }); }
   }, [router.isReady, router.query.upgrade]);
 
   // reason 'limit' = the free generations (or this period's scripts) are used up.
   const openUpgrade = useCallback((reason) => {
     setUpgradeReason(typeof reason === 'string' ? reason : null);
     setShowSubscriptionModal(true);
+    track('upgrade_opened', { reason: typeof reason === 'string' ? reason : 'button' });
   }, []);
 
   const sendToPrompts = useCallback((scriptBody) => {
