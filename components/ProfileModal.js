@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { useAuth } from '../context/AuthContext';
 import { hasProAccess, getPlanLabel } from '../utils/subscription';
-import { Alert, Badge, Button, Icon, Modal } from './ui';
+import { Alert, Badge, Button, ConfirmBody, Icon, Modal } from './ui';
 
 const SUPPORT_WHATSAPP_URL = process.env.NEXT_PUBLIC_SUPPORT_WHATSAPP_URL || 'https://wa.me/447474762495';
 
@@ -14,6 +14,7 @@ export default function ProfileModal({ onClose, user, userProfile, onUpgrade }) 
   const { logout, deleteUserAccount } = useAuth();
   const [isSigningOut, setIsSigningOut] = useState(false);
   const [isDeletingAccount, setIsDeletingAccount] = useState(false);
+  const [confirmingDelete, setConfirmingDelete] = useState(false);
   const [error, setError] = useState('');
   const [success, setSuccess] = useState('');
 
@@ -37,8 +38,6 @@ export default function ProfileModal({ onClose, user, userProfile, onUpgrade }) 
   };
 
   const handleDeleteAccount = () => {
-    const confirmed = window.confirm('Are you sure you want to permanently delete your account? This cannot be undone.');
-    if (!confirmed) return;
     setError('');
     setSuccess('');
     setIsDeletingAccount(true);
@@ -49,6 +48,7 @@ export default function ProfileModal({ onClose, user, userProfile, onUpgrade }) 
       })
       .catch((deleteError) => {
         console.error('Delete account error:', deleteError);
+        setConfirmingDelete(false);
         setError(deleteError?.message || 'Failed to delete account. Please try again.');
       })
       .finally(() => setIsDeletingAccount(false));
@@ -59,6 +59,23 @@ export default function ProfileModal({ onClose, user, userProfile, onUpgrade }) 
   const isPro = hasProAccess(userProfile || {});
   const planLabel = isPro ? getPlanLabel(userProfile) : 'Free';
   const name = userProfile?.displayName || user.displayName;
+
+  if (confirmingDelete) {
+    return (
+      <Modal onClose={isDeletingAccount ? undefined : () => setConfirmingDelete(false)} size="sm" labelledBy="delete-title">
+        <ConfirmBody
+          id="delete-title"
+          title="Delete your account?"
+          message="Your account, your saved scripts and your history will be deleted for good. This can’t be undone."
+          confirmLabel="Delete my account"
+          cancelLabel="Keep my account"
+          loading={isDeletingAccount}
+          onConfirm={handleDeleteAccount}
+          onCancel={() => setConfirmingDelete(false)}
+        />
+      </Modal>
+    );
+  }
 
   return (
     <Modal onClose={onClose} size="sm" labelledBy="profile-title">
@@ -115,7 +132,7 @@ export default function ProfileModal({ onClose, user, userProfile, onUpgrade }) 
         <div className="mt-6 border-t border-zinc-100 pt-5">
           <button
             type="button"
-            onClick={handleDeleteAccount}
+            onClick={() => { setError(''); setSuccess(''); setConfirmingDelete(true); }}
             disabled={isDeletingAccount}
             className="flex items-center gap-2 text-sm font-medium text-red-500 transition hover:text-red-700 disabled:opacity-50"
           >

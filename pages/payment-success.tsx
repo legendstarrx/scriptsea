@@ -43,6 +43,7 @@ export default function PaymentSuccess() {
   const [attempt, setAttempt] = useState(0);
   const [slow, setSlow]       = useState(false);
   const [manualChecking, setManualChecking] = useState(false);
+  const [manualNote, setManualNote] = useState('');
   const stopRef               = useRef(false);
 
   const getToken = async (): Promise<string | null> => {
@@ -127,6 +128,7 @@ export default function PaymentSuccess() {
   // ── Manual "check now" button ─────────────────────────────────────────────
   const handleManualCheck = async () => {
     setManualChecking(true);
+    setManualNote('');
     const checkoutId = router.query.checkout_id as string | undefined;
     const isPro = await trySyncSubscription(checkoutId);
     if (isPro) {
@@ -134,7 +136,7 @@ export default function PaymentSuccess() {
       setStage('confirmed');
       setTimeout(() => router.push('/generate?payment=success'), 1200);
     } else {
-      alert('Still activating — please wait a few more seconds and try again, or contact support.');
+      setManualNote('Still activating. Please wait a few more seconds and try again, or contact support.');
     }
     setManualChecking(false);
   };
@@ -208,6 +210,9 @@ export default function PaymentSuccess() {
                 <button onClick={handleManualCheck} disabled={manualChecking} style={syncBtn}>
                   {manualChecking ? 'Checking…' : '✓ Activate my Pro access now'}
                 </button>
+                {manualNote && (
+                  <p style={{ margin: '12px 0 0', color: '#b45309', fontSize: '0.85rem', lineHeight: 1.5 }}>{manualNote}</p>
+                )}
                 <p style={{ margin: '12px 0 0', color: '#aaa', fontSize: '0.78rem' }}>
                   Still need help?{' '}
                   <a href={WHATSAPP} target="_blank" rel="noopener noreferrer" style={link}>WhatsApp</a>

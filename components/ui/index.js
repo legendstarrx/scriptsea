@@ -239,3 +239,36 @@ export function Modal({ open = true, onClose, children, className, size = 'md', 
     </div>
   );
 }
+
+// ── Confirm dialog (instead of the browser's own window.confirm box) ─────────
+export function ConfirmBody({ title, message, confirmLabel = 'Delete', cancelLabel = 'Cancel', onConfirm, onCancel, loading, danger = true, id = 'confirm-title' }) {
+  return (
+    <div className="p-6 text-center sm:p-8">
+      <div className={cx('mx-auto flex h-14 w-14 items-center justify-center rounded-2xl',
+        danger ? 'bg-red-50 text-red-600 ring-1 ring-red-100' : 'bg-brand-50 text-brand-600 ring-1 ring-brand-100')}>
+        <Icon name={danger ? 'trash' : 'info'} className="h-6 w-6" />
+      </div>
+      <h2 id={id} className="mt-5 text-xl font-bold text-zinc-950">{title}</h2>
+      {message && <p className="mx-auto mt-2 max-w-sm text-[15px] leading-relaxed text-zinc-500">{message}</p>}
+      <div className="mt-7 flex flex-col-reverse gap-2 sm:flex-row">
+        <Button variant="secondary" className="w-full sm:flex-1" onClick={onCancel} disabled={loading}>{cancelLabel}</Button>
+        <Button
+          className={cx('w-full sm:flex-1', danger && '!bg-red-600 !shadow-none hover:!bg-red-700 active:!bg-red-800')}
+          onClick={onConfirm}
+          loading={loading}
+        >
+          {confirmLabel}
+        </Button>
+      </div>
+    </div>
+  );
+}
+
+export function ConfirmDialog({ open, onCancel, ...props }) {
+  if (!open) return null;
+  return (
+    <Modal onClose={props.loading ? undefined : onCancel} size="sm" labelledBy={props.id || 'confirm-title'}>
+      <ConfirmBody onCancel={onCancel} {...props} />
+    </Modal>
+  );
+}

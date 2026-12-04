@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useState } from 'react';
 import { toast } from 'react-hot-toast';
 import { PageHeader } from './AppShell';
-import { Alert, Badge, Button, Card, Icon, cx } from '../ui';
+import { Alert, Badge, Button, Card, ConfirmDialog, Icon, cx } from '../ui';
 import { deleteHistoryItem, getHistoryItem, listHistory, TYPE_LABELS } from '../../lib/app/history';
 
 const TYPE_ICON = { script: 'script', ad: 'megaphone', video_prompt: 'clapper' };
@@ -51,8 +51,10 @@ export default function HistoryStudio({ active, onOpen, refreshKey }) {
     }
   };
 
+  const [pendingDelete, setPendingDelete] = useState(null);
+
   const remove = async (id) => {
-    if (!window.confirm('Delete this from your history? This can’t be undone.')) return;
+    setPendingDelete(null);
     setBusy(id);
     try {
       await deleteHistoryItem(id);
@@ -127,7 +129,7 @@ export default function HistoryStudio({ active, onOpen, refreshKey }) {
                   </button>
                   <div className="flex shrink-0 items-center gap-1.5">
                     <Button size="sm" variant="secondary" loading={busy === item.id} onClick={() => open(item.id)}>Open</Button>
-                    <button type="button" onClick={() => remove(item.id)} disabled={busy === item.id} aria-label="Delete"
+                    <button type="button" onClick={() => setPendingDelete(item.id)} disabled={busy === item.id} aria-label="Delete"
                       className="rounded-xl p-2 text-zinc-400 transition hover:bg-zinc-100 hover:text-red-600 disabled:opacity-50">
                       <Icon name="trash" className="h-[18px] w-[18px]" />
                     </button>
@@ -139,6 +141,14 @@ export default function HistoryStudio({ active, onOpen, refreshKey }) {
         )}
       </div>
       {items?.length > 0 && <p className="mt-4 text-center text-[13px] text-zinc-400"><Badge tone="zinc">{items.length}</Badge> saved</p>}
+      <ConfirmDialog
+        open={Boolean(pendingDelete)}
+        title="Delete this from your history?"
+        message="It will be removed from My scripts for good. This can’t be undone."
+        confirmLabel="Delete"
+        onConfirm={() => remove(pendingDelete)}
+        onCancel={() => setPendingDelete(null)}
+      />
     </div>
   );
 }
