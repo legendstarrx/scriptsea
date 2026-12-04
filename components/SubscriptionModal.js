@@ -9,7 +9,7 @@ const WHATSAPP_URL = `https://wa.me/${WHATSAPP_NUMBER.replace('+', '')}`;
 
 const PRO_FEATURES = [
   'Scripts from 15 seconds up to 60 minutes',
-  'AI video prompts for Seedance, Kling, Veo & Sora',
+  'AI video prompts for Seedance, Kling, Veo & Omni Flash',
   'Ad scripts from just a product link',
   'Export to PDF or Word',
   'Write in the style of top creators',
@@ -60,13 +60,28 @@ function PlanCard({ plan, featured, onSelect, loading, cta }) {
   );
 }
 
+// Shown at the top when they tried to export on the free plan (reason="export").
+function ExportBanner() {
+  return (
+    <div className="mb-5 flex items-start gap-3 rounded-2xl bg-brand-50 p-4 text-left ring-1 ring-brand-100">
+      <Icon name="download" className="mt-0.5 h-5 w-5 shrink-0 text-brand-600" />
+      <div>
+        <p className="text-[15px] font-semibold text-zinc-900">Export to PDF and Word is a Pro feature</p>
+        <p className="mt-0.5 text-sm text-zinc-600">
+          Go Pro to download this script as a clean PDF or Word file, ready to send to your editor or client.
+        </p>
+      </div>
+    </div>
+  );
+}
+
 // Shown at the top when the user just ran out (reason="limit").
 function LimitBanner({ isPro }) {
   return (
     <div className="mb-5 flex items-start gap-3 rounded-2xl bg-amber-50 p-4 text-left ring-1 ring-amber-200">
       <Icon name="info" className="mt-0.5 h-5 w-5 shrink-0 text-amber-600" />
       <div>
-        <p className="text-[15px] font-semibold text-zinc-900">{isPro ? 'You’ve used this period’s scripts' : 'You’ve used your 3 free generations'}</p>
+        <p className="text-[15px] font-semibold text-zinc-900">{isPro ? 'You’ve used this period’s scripts' : 'You’ve made your 3 free scripts. Keep going with Pro.'}</p>
         <p className="mt-0.5 text-sm text-zinc-600">
           {isPro
             ? 'Monthly gives you 60 scripts for $19.99, less than paying weekly.'
@@ -184,6 +199,7 @@ const SubscriptionModal = ({ isOpen, onClose, userProfile, reason = null }) => {
 
         <div className="p-6 sm:p-8">
           {reason === 'limit' && <LimitBanner isPro={false} />}
+          {reason === 'export' && <ExportBanner />}
           <div className="space-y-5 pt-2">
             <PlanCard plan="monthly" featured cta="Get Pro Monthly" loading={loadingPlan === 'monthly'} onSelect={() => handleUpgrade('monthly')} />
             <PlanCard plan="weekly" cta="Get Pro Weekly" loading={loadingPlan === 'weekly'} onSelect={() => handleUpgrade('weekly')} />

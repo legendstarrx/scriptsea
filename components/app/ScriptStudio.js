@@ -160,7 +160,7 @@ function ScriptBody({ body }) {
 }
 
 // ── Main ──────────────────────────────────────────────────────────────────────
-export default function ScriptStudio({ mode = 'viral', isProUser, onUpgrade, onSendToPrompts, refreshUserProfile, restore, onResult }) {
+export default function ScriptStudio({ mode = 'viral', isProUser, freeLeft = 0, onUpgrade, onSendToPrompts, refreshUserProfile, restore, onResult }) {
   const isAd = mode === 'ad';
   const copy = MODE[mode];
   const resultType = isAd ? 'ad' : 'script';
@@ -752,11 +752,24 @@ export default function ScriptStudio({ mode = 'viral', isProUser, onUpgrade, onS
                   <div>
                     <p className="flex items-center gap-2 text-sm font-semibold text-brand-300"><Icon name="clapper" className="h-4 w-4" /> Next step</p>
                     <h3 className="mt-1.5 text-xl font-bold">{isAd ? 'Turn this ad into an AI video' : 'Turn this script into an AI video'}</h3>
-                    <p className="mt-1 text-[15px] text-zinc-400">Scene-by-scene prompts for Seedance, Kling, Veo and Sora.</p>
+                    <p className="mt-1 text-[15px] text-zinc-400">Scene-by-scene prompts for Seedance, Kling, Veo and Omni Flash.</p>
+                    {!isProUser && (
+                      <p className="mt-2 text-sm font-semibold text-white">
+                        {freeLeft > 0
+                          ? `${freeLeft} free ${freeLeft === 1 ? 'generation' : 'generations'} left. A script or a prompt set uses one.`
+                          : 'You’ve used your 3 free generations. Go Pro to keep going.'}
+                      </p>
+                    )}
                   </div>
-                  <Button size="lg" iconRight="arrowRight" className="shrink-0" onClick={() => onSendToPrompts(script.body)}>
-                    Make video prompts
-                  </Button>
+                  {isProUser || freeLeft > 0 ? (
+                    <Button size="lg" iconRight="arrowRight" className="shrink-0" onClick={() => onSendToPrompts(script.body)}>
+                      Make video prompts
+                    </Button>
+                  ) : (
+                    <Button size="lg" icon="crown" className="shrink-0" onClick={() => onUpgrade('limit')}>
+                      Go Pro to keep going
+                    </Button>
+                  )}
                 </div>
               </div>
             </>

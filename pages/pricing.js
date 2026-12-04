@@ -8,11 +8,11 @@ import { softwareJsonLd, faqJsonLd } from '../lib/seo';
 
 const TITLE = 'Pricing: Free AI Script & Video Prompt Generator | ScriptSea';
 const DESCRIPTION =
-  'Start free with 3 scripts. Pro is $4.99 a week for 15 scripts or $19.99 a month for 60. AI scripts and AI video prompts for Seedance, Kling, Veo and Sora.';
+  'Start free with 3 scripts. Pro is $4.99 a week for 15 scripts or $19.99 a month for 60. AI scripts and AI video prompts for Seedance, Kling, Veo and Omni Flash.';
 
 const PRO_FEATURES = [
   'Scripts from 15 seconds up to 60 minutes',
-  'AI video prompts for Seedance, Kling, Veo & Sora',
+  'AI video prompts for Seedance, Kling, Veo & Omni Flash',
   'Ad scripts from just a product link, with 3 extra hooks to test',
   'Ads up to 2 minutes',
   'All content formats and tones',

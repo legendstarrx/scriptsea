@@ -281,6 +281,7 @@ export default function Generate() {
           <div hidden={activeTab !== 'script'}>
             <ScriptStudio
               isProUser={isProUser}
+              freeLeft={usage.left}
               onUpgrade={openUpgrade}
               onSendToPrompts={sendToPrompts}
               refreshUserProfile={refreshUsage}
@@ -292,6 +293,7 @@ export default function Generate() {
             <ScriptStudio
               mode="ad"
               isProUser={isProUser}
+              freeLeft={usage.left}
               onUpgrade={openUpgrade}
               onSendToPrompts={sendToPrompts}
               refreshUserProfile={refreshUsage}

@@ -1,7 +1,7 @@
 import Link from 'next/link';
 import { Icon } from '../ui';
 
-const MODELS = ['Seedance', 'Kling', 'Veo', 'Sora'];
+const MODELS = ['Seedance', 'Kling', 'Veo', 'Omni Flash'];
 
 function BrandPanel() {
   return (

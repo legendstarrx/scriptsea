@@ -23,7 +23,7 @@ const APPEARANCES = [
   { id: 'asian', label: 'Asian' }, { id: 'latino', label: 'Latino' }, { id: 'middle-eastern', label: 'Middle Eastern' },
   { id: 'south-asian', label: 'South Asian' }, { id: 'mixed', label: 'Mixed' },
 ];
-const MODELS = ['Seedance', 'Kling', 'Veo', 'Sora', 'Wan', 'Hailuo'];
+const MODELS = ['Seedance', 'Kling', 'Veo', 'Omni Flash', 'Wan', 'Hailuo'];
 // Clip lengths each model can generate. We time every clip to its script line
 // using only these, so there's no length to pick. Must match lib/server/prompts/video.js.
 const TARGETS = [
