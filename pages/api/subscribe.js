@@ -1,4 +1,5 @@
 import { requireUser } from '../../lib/server/usage';
+import { sendWelcomeOnce } from '../../lib/server/welcomeEmail';
 
 // Adds a newly signed-up user (Google or email) to the Sender list, which starts
 // the welcome emails. Needs SENDER_API_TOKEN in Vercel; without it this does nothing.
@@ -49,6 +50,8 @@ export default async function handler(req, res) {
       console.error('Sender subscribe failed:', response.status, body.slice(0, 300));
       return res.status(200).json({ done: false });
     }
+    // Welcome email goes out from here as a one-off email (once per account).
+    await sendWelcomeOnce(user, firstname);
     return res.status(200).json({ done: true });
   } catch (err) {
     console.error('Sender subscribe error:', err?.message || err);
