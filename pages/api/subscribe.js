@@ -6,23 +6,25 @@ import { requireUser } from '../../lib/server/usage';
 //
 // Only accounts created on or after NEWSLETTER_START are added: older users signed
 // up before the sign-up page mentioned these emails.
-const NEWSLETTER_START = new Date('2026-12-05T00:00:00Z');
+const NEWSLETTER_START = new Date('2026-12-04T06:00:00Z');
 
 /**
  * POST /api/subscribe   (signed-in users only, no body needed)
- * Always answers 204 so it can never break sign-in.
+ * Answers 200 { done } and never an error, so it can never break sign-in.
+ * done: true  = added, or nothing to do (older account) -> the browser stops asking
+ * done: false = not configured or Sender failed       -> the browser tries again next visit
  */
 export default async function handler(req, res) {
   res.setHeader('Cache-Control', 'no-store');
   if (req.method !== 'POST') return res.status(405).end();
 
   const token = process.env.SENDER_API_TOKEN;
-  if (!token) return res.status(204).end();
+  if (!token) return res.status(200).json({ done: false });
 
   try {
     const user = await requireUser(req);
-    if (!user?.email) return res.status(204).end();
-    if (user.created_at && new Date(user.created_at) < NEWSLETTER_START) return res.status(204).end();
+    if (!user?.email) return res.status(200).json({ done: true });
+    if (user.created_at && new Date(user.created_at) < NEWSLETTER_START) return res.status(200).json({ done: true });
 
     const meta = user.user_metadata || {};
     const fullName = String(meta.display_name || meta.full_name || meta.name || '').trim();
@@ -45,9 +47,11 @@ export default async function handler(req, res) {
     if (!response.ok) {
       const body = await response.text().catch(() => '');
       console.error('Sender subscribe failed:', response.status, body.slice(0, 300));
+      return res.status(200).json({ done: false });
     }
+    return res.status(200).json({ done: true });
   } catch (err) {
     console.error('Sender subscribe error:', err?.message || err);
   }
-  return res.status(204).end();
+  return res.status(200).json({ done: false });
 }

@@ -34,10 +34,11 @@ function writeCache(profile) {
 // Add the user to the email list once per browser (the server skips old accounts).
 function subscribeOnce(accessToken, uid) {
   if (!accessToken || !uid || typeof window === 'undefined') return;
-  const key = `ss_nl_${uid}`;
+  const key = `ss_nl2_${uid}`; // v2: older builds marked skipped accounts as done
   try { if (localStorage.getItem(key)) return; } catch (_e) { return; }
   fetch('/api/subscribe', { method: 'POST', headers: { Authorization: `Bearer ${accessToken}` } })
-    .then((r) => { if (r.ok) { try { localStorage.setItem(key, '1'); } catch (_e) { /* ignore */ } } })
+    .then((r) => (r.ok ? r.json() : null))
+    .then((data) => { if (data?.done) { try { localStorage.setItem(key, '1'); } catch (_e) { /* ignore */ } } })
     .catch(() => {});
 }
 
