@@ -10,7 +10,7 @@ const PRO_FEATURES = [
   'Scripts from 15 seconds up to 60 minutes',
   'AI video prompts for Seedance, Kling, Veo & Sora',
   'Ad scripts from just a product link',
-  'Copy and export to PDF or Word',
+  'Export to PDF or Word',
   'Write in the style of top creators',
   'Priority support',
 ];
@@ -69,7 +69,7 @@ function LimitBanner({ isPro }) {
         <p className="mt-0.5 text-sm text-zinc-600">
           {isPro
             ? 'Monthly gives you 60 scripts for $19.99, less than paying weekly.'
-            : 'Pro gives you 15 or 60 scripts and prompt sets, every length up to 60 minutes, copy and export, and creator styles.'}
+            : 'Pro gives you 15 or 60 scripts and prompt sets, every length up to 60 minutes, PDF and Word export, and creator styles.'}
         </p>
       </div>
     </div>
@@ -188,7 +188,7 @@ const SubscriptionModal = ({ isOpen, onClose, userProfile, reason = null }) => {
           </div>
           {error && <div className="mt-5"><Alert>{error}</Alert></div>}
           <div className="mt-6 flex flex-wrap items-center justify-between gap-3 text-sm text-zinc-500">
-            <span className="flex items-center gap-1.5"><Icon name="shield" className="h-4 w-4" /> Secure checkout</span>
+            <span className="flex items-center gap-1.5"><Icon name="shield" className="h-4 w-4" /> Secure checkout · 7-day refund policy · Cancel anytime</span>
             <a href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer" className="flex items-center gap-1.5 font-medium text-zinc-600 hover:text-zinc-900">
               <Icon name="whatsapp" className="h-4 w-4 text-[#25D366]" /> Questions? Chat with us
             </a>

@@ -237,6 +237,11 @@ export default function Generate() {
   // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [router.query.payment]);
 
+  // Coming from a paid button on the pricing page (/generate?upgrade=1): open the plans.
+  useEffect(() => {
+    if (router.isReady && router.query.upgrade) setShowSubscriptionModal(true);
+  }, [router.isReady, router.query.upgrade]);
+
   // reason 'limit' = the free generations (or this period's scripts) are used up.
   const openUpgrade = useCallback((reason) => {
     setUpgradeReason(typeof reason === 'string' ? reason : null);

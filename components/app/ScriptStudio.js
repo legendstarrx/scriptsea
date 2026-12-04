@@ -323,12 +323,6 @@ export default function ScriptStudio({ mode = 'viral', isProUser, onUpgrade, onS
   };
 
   const copyText = async (text, key, label = 'Copied') => {
-    // Free users must upgrade to copy and use their scripts
-    if (!isProUser) {
-      onUpgrade();
-      toast('Upgrade to Pro to copy and use your scripts.', { icon: '🔒' });
-      return;
-    }
     try {
       await navigator.clipboard.writeText(text);
       setCopied(key);
@@ -654,7 +648,7 @@ export default function ScriptStudio({ mode = 'viral', isProUser, onUpgrade, onS
                 </div>
 
                 <div className="flex flex-wrap items-center gap-2 border-t border-zinc-100 bg-zinc-50/60 px-6 py-4 sm:px-8">
-                  <Button icon={copied === 'script' ? 'check' : isProUser ? 'copy' : 'lock'}
+                  <Button icon={copied === 'script' ? 'check' : 'copy'}
                     onClick={() => copyText(scriptToPlainText(script), 'script', 'Script copied')}>
                     {copied === 'script' ? 'Copied' : 'Copy script'}
                   </Button>
@@ -695,7 +689,7 @@ export default function ScriptStudio({ mode = 'viral', isProUser, onUpgrade, onS
                             <p className="flex-1 text-[15px] leading-relaxed text-zinc-800">{hook}</p>
                             <button type="button" onClick={() => copyText(hook, `hook-${i}`, 'Hook copied')}
                               className="rounded-lg p-1.5 text-zinc-400 transition hover:bg-zinc-200 hover:text-zinc-700" aria-label="Copy hook">
-                              <Icon name={copied === `hook-${i}` ? 'check' : isProUser ? 'copy' : 'lock'} className="h-4 w-4" />
+                              <Icon name={copied === `hook-${i}` ? 'check' : 'copy'} className="h-4 w-4" />
                             </button>
                           </div>
                         ))}
@@ -725,7 +719,7 @@ export default function ScriptStudio({ mode = 'viral', isProUser, onUpgrade, onS
                         <p className="flex-1 text-[15px] leading-relaxed text-zinc-800">{idea}</p>
                         <button type="button" onClick={() => copyText(idea, `thumb-${i}`, 'Thumbnail idea copied')}
                           className="rounded-lg p-1.5 text-zinc-400 transition hover:bg-zinc-200 hover:text-zinc-700" aria-label="Copy thumbnail idea">
-                          <Icon name={copied === `thumb-${i}` ? 'check' : isProUser ? 'copy' : 'lock'} className="h-4 w-4" />
+                          <Icon name={copied === `thumb-${i}` ? 'check' : 'copy'} className="h-4 w-4" />
                         </button>
                       </div>
                     ))}

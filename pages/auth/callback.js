@@ -44,7 +44,11 @@ export default function AuthCallbackPage() {
         // Clean sensitive tokens from the URL bar
         window.history.replaceState({}, document.title, window.location.pathname + window.location.search);
         clearTimeout(fallbackTimer);
-        window.location.replace('/generate');
+        // Same-site relative paths only (same rule as safeNextPath).
+        let next = null;
+        try { next = sessionStorage.getItem('ss_next'); sessionStorage.removeItem('ss_next'); } catch (_e) { next = null; }
+        const safe = typeof next === 'string' && next.startsWith('/') && !next.startsWith('//') && !next.startsWith('/\\');
+        window.location.replace(safe ? next : '/generate');
 
       } catch (err) {
         clearTimeout(fallbackTimer);

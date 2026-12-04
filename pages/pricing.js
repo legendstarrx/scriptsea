@@ -50,6 +50,8 @@ const FAQS = [
 export default function PricingPage() {
   const { user } = useAuth();
   const href = user ? '/generate' : '/register';
+  // Paid buttons open the plans right away (after sign-up for new visitors).
+  const paidHref = user ? '/generate?upgrade=1' : `/register?next=${encodeURIComponent('/generate?upgrade=1')}`;
 
   return (
     <div style={{ minHeight: '100vh', display: 'flex', flexDirection: 'column' }}>
@@ -111,7 +113,7 @@ export default function PricingPage() {
                     </li>
                   ))}
                 </ul>
-                <Link href={href} style={{
+                <Link href={p.price === '$0' ? href : paidHref} style={{
                   display: 'block', textAlign: 'center', textDecoration: 'none', fontWeight: 700,
                   padding: '14px', borderRadius: '12px',
                   background: p.featured ? 'linear-gradient(135deg,#FF3366,#ff6b8a)' : '#FFE5EC',

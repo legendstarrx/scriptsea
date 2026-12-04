@@ -325,6 +325,12 @@ export function AuthProvider({ children }) {
 
   const signInWithGoogle = async () => {
     const redirectTo = `${window.location.origin}/auth/callback`;
+    // Remember where the visitor was heading (?next=) so Google sign-in lands there too.
+    try {
+      const wanted = new URLSearchParams(window.location.search).get('next');
+      if (wanted) sessionStorage.setItem('ss_next', wanted);
+      else sessionStorage.removeItem('ss_next');
+    } catch (_e) { /* storage blocked: fall back to /generate */ }
     const { data, error } = await supabase.auth.signInWithOAuth({ provider: 'google', options: { redirectTo } });
     if (error) throw error;
     return data;
