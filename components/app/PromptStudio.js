@@ -27,7 +27,8 @@ const MODELS = ['Seedance', 'Kling', 'Omni Flash', 'Wan', 'Hailuo'];
 // Clip lengths each model can generate. We time every clip to its script line
 // using only these, so there's no length to pick. Must match lib/server/prompts/video.js.
 const TARGETS = [
-  { id: 'any', label: 'Any model', hint: 'Clips of 4-10 seconds, a range every current model can make, timed to your script' },
+  // No note for Any model: clips stay 4-10 seconds so they fit every tool.
+  { id: 'any', label: 'Any model', hint: '' },
   { id: 'seedance', label: 'Seedance', hint: 'Clips of 4-15 seconds, timed to your script. Works on Seedance 2.5 and 2.0' },
   { id: 'kling', label: 'Kling 4.0', hint: 'Multi-shot clips of 3 to 30 seconds, with sound and lip-sync' },
   { id: 'omni', label: 'Omni Flash', hint: 'Any length from 3 to 15 seconds (Omni 1.2 Flash), with sound and lip-sync' },
@@ -405,9 +406,11 @@ export default function PromptStudio({ isProUser, freeLeft = 0, onUpgrade, initi
               <div className="flex flex-wrap gap-2">
                 {TARGETS.map((t) => <Chip key={t.id} active={target === t.id} onClick={() => setTarget(t.id)}>{t.label}</Chip>)}
               </div>
-              <p className="mt-2 text-[13px] text-zinc-500">
-                {targetInfo.hint}. We pick each clip&apos;s length so the video matches your script second for second.
-              </p>
+              {targetInfo.hint && (
+                <p className="mt-2 text-[13px] text-zinc-500">
+                  {targetInfo.hint}. We pick each clip&apos;s length so the video matches your script second for second.
+                </p>
+              )}
             </div>
 
             <Toggle
