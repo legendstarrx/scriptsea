@@ -23,18 +23,22 @@ const APPEARANCES = [
   { id: 'asian', label: 'Asian' }, { id: 'latino', label: 'Latino' }, { id: 'middle-eastern', label: 'Middle Eastern' },
   { id: 'south-asian', label: 'South Asian' }, { id: 'mixed', label: 'Mixed' },
 ];
-const MODELS = ['Seedance', 'Kling', 'Veo', 'Omni Flash', 'Wan', 'Hailuo'];
+const MODELS = ['Seedance', 'Kling', 'Omni Flash', 'Wan', 'Hailuo'];
 // Clip lengths each model can generate. We time every clip to its script line
 // using only these, so there's no length to pick. Must match lib/server/prompts/video.js.
 const TARGETS = [
   { id: 'any', label: 'Any model', hint: 'Clips of 4-10 seconds, a range every current model can make, timed to your script' },
-  { id: 'seedance25', label: 'Seedance 2.5', hint: 'Clips up to 30 seconds, timed to your script' },
-  { id: 'seedance', label: 'Seedance 2.0', hint: 'Clips of 4-15 seconds, timed to your script' },
+  { id: 'seedance', label: 'Seedance', hint: 'Clips of 4-15 seconds, timed to your script. Works on Seedance 2.5 and 2.0' },
   { id: 'kling', label: 'Kling 4.0', hint: 'Multi-shot clips of 3 to 30 seconds, with sound and lip-sync' },
   { id: 'omni', label: 'Omni Flash', hint: 'Any length from 3 to 15 seconds (Omni 1.2 Flash), with sound and lip-sync' },
-  { id: 'veo', label: 'Veo 3.1', hint: 'Clips of 4, 6 or 8 seconds, with sound and dialogue' },
-  { id: 'sora', label: 'Sora 2', hint: 'Clips of 4, 8 or 12 seconds, simple shots' },
 ];
+// Older saved prompts may use models that were merged or shut down
+// (Seedance 2.5 merged into Seedance; Veo 3.1 was replaced by Omni Flash; Sora 2 was shut down).
+const LEGACY_TARGETS = { seedance25: 'seedance', veo: 'omni', sora: 'any' };
+const normalizeTarget = (id) => {
+  const mapped = LEGACY_TARGETS[id] || id;
+  return TARGETS.some((t) => t.id === mapped) ? mapped : 'any';
+};
 const LOADING_LINES = [
   'Splitting your script into clips at natural breaks…',
   'Timing every clip to the voiceover…',
@@ -279,7 +283,7 @@ export default function PromptStudio({ isProUser, freeLeft = 0, onUpgrade, initi
     const inp = item.inputs || {};
     if (!item.output?.scenes?.length) return;
     setInput(inp.input || '');
-    if (inp.target) setTarget(inp.target);
+    if (inp.target) setTarget(normalizeTarget(inp.target));
     if (inp.style) setStyle(inp.style);
     setWithVoiceover(Boolean(inp.withVoiceover));
     setUseCharacterImage(Boolean(inp.useCharacterImage));
