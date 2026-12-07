@@ -39,10 +39,24 @@ const STEPS = [
 const GETS = [
   { icon: 'script', title: 'The full ad script', desc: 'From 15 seconds to 2 minutes, written the way real people talk on camera.' },
   { icon: 'zap', title: '3 extra hooks to test', desc: 'Different openings for the same ad, so you can split test the first 3 seconds.' },
-  { icon: 'eye', title: 'On-screen text', desc: 'The words to put on screen in the first two seconds, for people who watch with the sound off.' },
+  { icon: 'eye', title: 'On-screen text', desc: 'The words to put on screen for every beat of the ad, for people who watch with the sound off.' },
   { icon: 'user', title: 'Cold, warm or hot audiences', desc: 'Tell it who’s watching: people who never heard of you, know the problem, or know your brand.' },
   { icon: 'megaphone', title: 'Ad copy, ready to paste', desc: 'The caption and headline that run with your video on Facebook, Instagram and TikTok.' },
   { icon: 'clapper', title: 'AI video prompts', desc: 'Clip-by-clip prompts timed to the voiceover for Seedance, Kling and Omni Flash.' },
+];
+
+// The research behind every ad (proof section, lower on the page).
+const RESEARCH = [
+  { icon: 'eye', title: 'Searches your competitors', desc: 'Looks through the ads running in your niche on Facebook and Instagram right now.' },
+  { icon: 'crown', title: 'Finds what’s winning', desc: 'Picks the ads that have run for weeks. Brands only keep paying for ads that make them money.' },
+  { icon: 'wand', title: 'Builds your ad around it', desc: 'Uses the same kind of hook, angle and structure for your product. Never their words, never their brand.' },
+  { icon: 'zap', title: 'Writes hook variations', desc: '4 openings, each a different type of hook, so every test tells you something new.' },
+];
+const EX_PATTERNS = ['Calls out the problem in the first line', 'Shows a real result before the product name', 'Price and offer at the end, then one clear action'];
+const EX_REFS = [
+  { page: 'A skincare brand', days: 71, line: '“I threw out my concealer after this.”' },
+  { page: 'A beauty store', days: 48, line: '“Why I stopped hiding my dark spots.”' },
+  { page: 'A serum brand', days: 33, line: '“Day 1 vs day 14. No filter.”' },
 ];
 
 const ANGLES = ['Problem → solution', 'Customer story', 'Before & after', 'Us vs the usual way', 'Show it working', 'Founder story', 'Myth-busting'];
@@ -96,7 +110,8 @@ const PLANS = [
 const FAQS = [
   { q: 'Do I still need a copywriter or a creative strategist?', a: 'Not for your video ads. Every ad comes with the angle, the script, the ad copy, the headline, 3 extra hooks to test and the on-screen text. That is the work a copywriter and a creative strategist charge you for every month.' },
   { q: 'Does it work for my product?', a: 'If you have a product page, store or website, yes. Physical products, apps, services and local businesses. No page yet? Describe your product in one line instead.' },
-  { q: 'How is this different from ChatGPT?', a: 'ChatGPT writes what you ask for, then you fix it. ScriptSea is built to sell: it reads your page, pulls your real proof, opens with a hook made to stop the scroll, and writes the ad copy, extra hooks and on-screen text for you. No prompting.' },
+  { q: 'How is this different from ChatGPT?', a: 'ChatGPT writes what you ask for, then you fix it. ScriptSea is built to sell: it reads your page, checks what’s winning in your niche, pulls your real proof, opens with a hook made to stop the scroll, and writes the ad copy, extra hooks and on-screen text for you. No prompting.' },
+  { q: 'Does it copy my competitors’ ads?', a: 'No. It finds the ads that have been running longest in your niche and learns why they work: the type of hook, the angle and how the ad is built. Then it writes a new ad for your product with your own facts. It never copies their words, their claims or their brand.' },
   { q: 'Will it make up reviews or claims?', a: 'No. It only uses facts from your own page and shows you every one it used. Made-up reviews and fake discounts get ads rejected, so it never writes them.' },
   { q: 'Which platforms are the ads for?', a: 'Facebook, Instagram, TikTok and YouTube. Pick the platform and the length, from 15 seconds to 2 minutes.' },
   { q: 'Can I make the actual video too?', a: 'Yes. One click turns the ad into AI video prompts for every scene, timed to the voiceover, for Seedance, Kling and Omni Flash. Or give the script to a creator to film.' },
@@ -354,6 +369,55 @@ export default function Business() {
               </div>
             </div>
             <p className="mt-4 text-center text-xs text-zinc-400">Example product. Your ad uses only the facts on your own page.</p>
+          </div>
+        </section>
+
+        {/* ── THE RESEARCH (proof) ────────────────────────────────── */}
+        <section className="bg-zinc-950 px-4 py-20 sm:py-24">
+          <div className="mx-auto grid max-w-6xl items-center gap-12 lg:grid-cols-2">
+            <div>
+              <Eyebrow dark>Why It Works</Eyebrow>
+              <H2 className="!text-white">One Link In. Deep Research Behind Every Ad.</H2>
+              <p className="mt-5 text-lg leading-relaxed text-zinc-400">
+                Before it writes a word, ScriptSea does the research a creative strategist spends hours on. It checks what&apos;s winning in your niche right now and builds your ad around it.
+              </p>
+              <div className="mt-8 space-y-5">
+                {RESEARCH.map((r) => (
+                  <div key={r.title} className="flex gap-4">
+                    <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-brand-500/15 text-brand-400"><Icon name={r.icon} className="h-5 w-5" /></span>
+                    <div className="min-w-0">
+                      <h3 className="text-base font-bold text-white">{r.title}</h3>
+                      <p className="mt-0.5 text-[15px] leading-relaxed text-zinc-400">{r.desc}</p>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+            <div className="min-w-0 rounded-3xl bg-white p-6 shadow-[0_20px_60px_rgba(255,51,102,0.2)] sm:p-7">
+              <p className="mb-1 flex items-center gap-2 font-bold text-zinc-950"><Icon name="crown" className="h-4 w-4 text-brand-500" /> Built from what&apos;s winning in your niche</p>
+              <p className="mb-5 text-sm text-zinc-500">You see the winning ads it learned from, with a link to each one.</p>
+              <p className="mb-2 text-xs font-bold uppercase tracking-wide text-zinc-400">Patterns used in your ad</p>
+              <ul className="mb-5 space-y-2">
+                {EX_PATTERNS.map((t) => (
+                  <li key={t} className="flex items-start gap-2.5 text-[14.5px] text-zinc-700">
+                    <Icon name="check" className="mt-0.5 h-4 w-4 shrink-0 text-emerald-500" strokeWidth={3} /> {t}
+                  </li>
+                ))}
+              </ul>
+              <p className="mb-2 text-xs font-bold uppercase tracking-wide text-zinc-400">Ads it learned from</p>
+              <div className="space-y-2">
+                {EX_REFS.map((r) => (
+                  <div key={r.page} className="rounded-xl bg-zinc-50 px-3.5 py-3">
+                    <div className="mb-1 flex items-center justify-between gap-3 text-[12px]">
+                      <span className="truncate font-semibold text-zinc-500">{r.page}</span>
+                      <span className="shrink-0 rounded-full bg-emerald-50 px-2 py-0.5 font-bold text-emerald-600">Running {r.days} days</span>
+                    </div>
+                    <p className="text-[14.5px] font-medium text-zinc-800">{r.line}</p>
+                  </div>
+                ))}
+              </div>
+              <p className="mt-4 text-center text-xs text-zinc-400">Example. Your ad shows the real ads it found.</p>
+            </div>
           </div>
         </section>
 

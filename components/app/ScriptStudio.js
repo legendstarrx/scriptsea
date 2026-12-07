@@ -65,15 +65,27 @@ const MODE = {
     cta: 'Write my ad',
     empty: 'Paste your product link (or describe it) and pick a length. You’ll get the ad, three hooks to test, the on-screen text and the ad copy.',
     loading: [
-      'Reading your product and its reviews…',
-      'Finding the pain that makes people stop…',
-      'Matching the hook to how warm your audience is…',
-      'Turning features into reasons to buy…',
-      'Answering the biggest objection…',
-      'Writing a call to action that feels natural…',
+      'Reading your product page and its reviews…',
+      'Searching the Ad Library for ads in your niche…',
+      'Ranking competitor ads by how long they’ve been running…',
+      'Pulling the hooks and angles that are winning…',
+      'Writing your ad around what’s working…',
+      'Writing your ad copy and 3 hooks to test…',
     ],
+    staged: true,
   },
 };
+
+// Ads: the steps happen in this order, so show them in order and stay on the last one.
+function useStagedLine(active, lines, stepMs = 9000) {
+  const [i, setI] = useState(0);
+  useEffect(() => {
+    if (!active) { setI(0); return undefined; }
+    const t = setInterval(() => setI((n) => Math.min(n + 1, lines.length - 1)), stepMs);
+    return () => clearInterval(t);
+  }, [active, lines.length, stepMs]);
+  return lines[i];
+}
 
 function useRotatingLine(active, lines) {
   const [i, setI] = useState(0);
@@ -119,7 +131,9 @@ function EmptyOutput({ mode }) {
 }
 
 function LoadingOutput({ mode }) {
-  const line = useRotatingLine(true, MODE[mode].loading);
+  const rotating = useRotatingLine(!MODE[mode].staged, MODE[mode].loading);
+  const staged = useStagedLine(Boolean(MODE[mode].staged), MODE[mode].loading);
+  const line = MODE[mode].staged ? staged : rotating;
   return (
     <Card className="min-h-[420px] p-6 sm:p-8 lg:min-h-[640px]">
       <div className="flex items-center gap-3 text-sm font-semibold text-brand-600">
@@ -715,8 +729,15 @@ export default function ScriptStudio({ mode = 'viral', isProUser, freeLeft = 0, 
                   {script.overlay && (
                     <div className={cx(script.hooks.length > 0 && 'mt-6 border-t border-zinc-100 pt-6')}>
                       <h3 className="text-[15px] font-semibold text-zinc-900">On-screen text</h3>
-                      <p className="mt-1 text-sm text-zinc-500">For the first two seconds. Most people watch on mute.</p>
-                      <p className="mt-3 inline-block rounded-xl bg-ink px-4 py-2.5 text-lg font-bold text-white">{script.overlay}</p>
+                      <p className="mt-1 text-sm text-zinc-500">{script.overlays.length > 1 ? 'One line for each beat, in order. Most people watch on mute.' : 'For the first two seconds. Most people watch on mute.'}</p>
+                      <div className="mt-3 flex flex-col items-start gap-2">
+                        {(script.overlays.length ? script.overlays : [script.overlay]).map((t, i) => (
+                          <div key={i} className="flex items-center gap-2.5">
+                            {script.overlays.length > 1 && <span className="w-5 text-right text-xs font-bold text-zinc-400">{i + 1}</span>}
+                            <p className="inline-block rounded-xl bg-ink px-4 py-2.5 text-lg font-bold text-white">{t}</p>
+                          </div>
+                        ))}
+                      </div>
                     </div>
                   )}
                 </Card>
@@ -782,6 +803,45 @@ export default function ScriptStudio({ mode = 'viral', isProUser, freeLeft = 0, 
                       </div>
                     ))}
                   </div>
+                </Card>
+              )}
+
+              {/* What it learned from: the longest-running competitor ads */}
+              {(script.builtFrom?.length > 0 || script.patterns?.length > 0) && (
+                <Card className="animate-fade-up p-6 sm:p-8">
+                  <h3 className="flex items-center gap-2 text-[15px] font-semibold text-zinc-900">
+                    <Icon name="crown" className="h-4 w-4 text-brand-500" /> Built from what’s winning in your niche
+                  </h3>
+                  <p className="mt-1 text-sm text-zinc-500">
+                    {script.builtFrom?.length
+                      ? `Modelled on ${script.builtFrom.length} competitor ad${script.builtFrom.length === 1 ? '' : 's'} that ${script.builtFrom.length === 1 ? 'has' : 'have'} been running the longest. We use their patterns, never their words.`
+                      : 'The patterns this ad uses from ads that are working in your niche.'}
+                  </p>
+                  {script.patterns?.length > 0 && (
+                    <ul className="mt-4 space-y-2">
+                      {script.patterns.map((pt, i) => (
+                        <li key={i} className="flex items-start gap-2.5 text-[15px] text-zinc-800">
+                          <Icon name="sparkles" className="mt-1 h-4 w-4 shrink-0 text-brand-500" /> {pt}
+                        </li>
+                      ))}
+                    </ul>
+                  )}
+                  {script.builtFrom?.length > 0 && (
+                    <div className="mt-4 space-y-2">
+                      {script.builtFrom.map((a, i) => (
+                        <div key={i} className="flex items-start gap-3 rounded-2xl bg-zinc-50 p-3.5 ring-1 ring-zinc-200/70">
+                          <span className="shrink-0 rounded-lg bg-emerald-50 px-2 py-1 text-xs font-bold text-emerald-700">{a.days}d</span>
+                          <div className="min-w-0 flex-1">
+                            <p className="text-sm font-semibold text-zinc-900">{a.page}</p>
+                            {a.line && <p className="truncate text-sm text-zinc-500">{a.line}</p>}
+                          </div>
+                          {a.url && (
+                            <a href={a.url} target="_blank" rel="noopener noreferrer" className="shrink-0 rounded-lg px-2 py-1 text-xs font-semibold text-brand-600 hover:bg-brand-50">View ad</a>
+                          )}
+                        </div>
+                      ))}
+                    </div>
+                  )}
                 </Card>
               )}
 
