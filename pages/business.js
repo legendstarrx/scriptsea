@@ -39,7 +39,7 @@ const STEPS = [
 const GETS = [
   { icon: 'script', title: 'The full ad script', desc: 'From 15 seconds to 2 minutes, written the way real people talk on camera.' },
   { icon: 'zap', title: '3 extra hooks to test', desc: 'Different openings for the same ad, so you can split test the first 3 seconds.' },
-  { icon: 'eye', title: 'On-screen text', desc: 'The words to put on screen for every beat, for people who watch with the sound off.' },
+  { icon: 'eye', title: 'On-screen text', desc: 'The words to put on screen in the first two seconds, for people who watch with the sound off.' },
   { icon: 'user', title: 'Cold, warm or hot audiences', desc: 'Tell it who’s watching: people who never heard of you, know the problem, or know your brand.' },
   { icon: 'megaphone', title: 'Ad copy, ready to paste', desc: 'The caption and headline that run with your video on Facebook, Instagram and TikTok.' },
   { icon: 'clapper', title: 'AI video prompts', desc: 'Clip-by-clip prompts timed to the voiceover for Seedance, Kling and Omni Flash.' },
