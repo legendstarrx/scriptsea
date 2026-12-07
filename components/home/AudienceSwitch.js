@@ -8,6 +8,7 @@ const AD_SIGNUP = `/register?next=${encodeURIComponent('/generate?tab=ads')}`;
 const PATHS = {
   content: {
     tab: 'I make content',
+    icon: 'video',
     title: 'Post More Without Writing More',
     points: [
       'One line in, a script people watch to the end',
@@ -18,6 +19,7 @@ const PATHS = {
   },
   product: {
     tab: 'I sell a product',
+    icon: 'megaphone',
     title: 'Paste Your Product Link. Get an Ad That Sells.',
     points: [
       'We read your page for the product, price, offer and real reviews',
@@ -41,64 +43,68 @@ export default function AudienceSwitch() {
   const p = PATHS[path];
 
   return (
-    <section style={{ padding: 'clamp(2.5rem, 5vw, 4rem) 1rem', background: '#fff' }}>
-      <div style={{ maxWidth: '1000px', margin: '0 auto' }}>
-        <div role="tablist" aria-label="What do you need?" style={{
-          display: 'flex', gap: '6px', background: '#f4f4f5', borderRadius: '50px', padding: '5px',
-          width: 'fit-content', maxWidth: '100%', margin: '0 auto 32px',
-        }}>
+    <section className="bg-zinc-50/70 px-4 py-20 sm:py-24">
+      <div className="mx-auto max-w-5xl">
+        <div role="tablist" aria-label="What do you need?" className="mx-auto mb-12 flex w-fit max-w-full gap-1.5 rounded-full bg-white p-1.5 shadow-card ring-1 ring-zinc-900/5">
           {Object.entries(PATHS).map(([id, item]) => (
-            <button key={id} type="button" role="tab" aria-selected={path === id} onClick={() => setPath(id)} style={{
-              border: 'none', cursor: 'pointer', borderRadius: '50px', padding: '10px 20px',
-              fontSize: '0.95rem', fontWeight: 700,
-              background: path === id ? '#FF3366' : 'transparent', color: path === id ? '#fff' : '#555',
-              boxShadow: path === id ? '0 4px 14px rgba(255,51,102,0.3)' : 'none',
-            }}>
-              {item.tab}
+            <button
+              key={id}
+              type="button"
+              role="tab"
+              aria-selected={path === id}
+              onClick={() => setPath(id)}
+              className={`flex items-center gap-2 whitespace-nowrap rounded-full px-4 py-2.5 text-sm font-bold transition sm:px-5 sm:text-[15px] ${path === id ? 'bg-brand-500 text-white shadow-brand' : 'text-zinc-600 hover:text-zinc-900'}`}
+            >
+              <Icon name={item.icon} className="h-4 w-4" /> {item.tab}
             </button>
           ))}
         </div>
 
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))', gap: '28px', alignItems: 'center' }}>
+        <div className="grid items-center gap-10 md:grid-cols-2">
           <div>
-            <h2 style={{ fontSize: 'clamp(1.4rem, 3.5vw, 2rem)', fontWeight: 800, color: '#111', margin: '0 0 16px', lineHeight: 1.2 }}>{p.title}</h2>
-            <ul style={{ color: '#555', lineHeight: 2, fontSize: '0.98rem', paddingLeft: '18px', margin: '0 0 16px' }}>
-              {p.points.map((pt) => <li key={pt}>{pt}</li>)}
+            <h2 className="mb-5 text-[clamp(1.6rem,3.6vw,2.3rem)] font-extrabold leading-[1.15] tracking-tight text-zinc-950">{p.title}</h2>
+            <ul className="mb-5 space-y-3">
+              {p.points.map((pt) => (
+                <li key={pt} className="flex items-start gap-3 text-[16px] text-zinc-600">
+                  <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-brand-500 text-white"><Icon name="check" className="h-3 w-3" strokeWidth={3.5} /></span>
+                  {pt}
+                </li>
+              ))}
             </ul>
-            {p.note && <p style={{ color: '#111', fontWeight: 600, fontSize: '0.95rem', margin: '0 0 20px' }}>{p.note}</p>}
-            <Link href={p.cta.href} style={{
-              background: 'linear-gradient(135deg,#FF3366,#ff6b8a)', color: 'white', textDecoration: 'none',
-              padding: '14px 28px', borderRadius: '14px', fontSize: '1rem', fontWeight: 700,
-              boxShadow: '0 8px 30px rgba(255,51,102,0.3)', display: 'inline-block',
-            }}>
+            {p.note && <p className="mb-6 text-[15px] font-semibold text-zinc-900">{p.note}</p>}
+            <Link href={p.cta.href} className="inline-block rounded-xl bg-gradient-to-br from-brand-500 to-brand-400 px-7 py-3.5 text-[15px] font-bold text-white shadow-brand transition hover:brightness-105">
               {p.cta.label}
             </Link>
             {path === 'product' && (
-              <Link href="/ugc-ad-script-generator" style={{ display: 'block', marginTop: '14px', color: '#FF3366', fontWeight: 600, fontSize: '0.92rem', textDecoration: 'none' }}>
+              <Link href="/ugc-ad-script-generator" className="mt-4 block text-[15px] font-semibold text-brand-500 hover:text-brand-600">
                 See how the ad script generator works →
               </Link>
             )}
           </div>
 
           {path === 'product' ? (
-            <div style={{ background: '#fafafa', borderRadius: '20px', padding: '24px', border: '2px solid #f0f0f0' }}>
-              <p style={{ margin: '0 0 4px', fontWeight: 700, color: '#111', fontSize: '1rem', display: 'flex', alignItems: 'center', gap: '8px' }}><Icon name="shield" className="h-4 w-4 text-emerald-500" /> What we used from your site</p>
-              <p style={{ margin: '0 0 16px', color: '#888', fontSize: '0.85rem' }}>Every ad shows the facts it took from your page, so you can check them before it runs. No made-up reviews or discounts.</p>
-              <ul style={{ listStyle: 'none', padding: 0, margin: 0 }}>
+            <div className="rounded-3xl bg-white p-6 shadow-card ring-1 ring-zinc-900/5">
+              <p className="mb-1 flex items-center gap-2 text-base font-bold text-zinc-950"><Icon name="shield" className="h-4 w-4 text-emerald-500" /> What we used from your site</p>
+              <p className="mb-4 text-sm text-zinc-500">Every ad shows the facts it took from your page, so you can check them before it runs. No made-up reviews or discounts.</p>
+              <ul className="space-y-2">
                 {FACTS.map((f) => (
-                  <li key={f} style={{ display: 'flex', gap: '10px', alignItems: 'flex-start', padding: '10px 12px', background: '#fff', borderRadius: '12px', marginBottom: '8px', fontSize: '0.92rem', color: '#333' }}>
+                  <li key={f} className="flex items-start gap-2.5 rounded-xl bg-emerald-50/60 px-3.5 py-3 text-[15px] text-zinc-700">
                     <Icon name="check" className="mt-0.5 h-4 w-4 shrink-0 text-emerald-500" strokeWidth={3} /> {f}
                   </li>
                 ))}
               </ul>
-              <p style={{ margin: '8px 0 0', color: '#bbb', fontSize: '0.75rem' }}>Example product</p>
+              <p className="mt-3 text-xs text-zinc-400">Example product</p>
             </div>
           ) : (
-            <div style={{ background: '#fafafa', borderRadius: '20px', padding: '24px', border: '2px solid #f0f0f0' }}>
-              <p style={{ margin: '0 0 12px', fontWeight: 700, color: '#111', fontSize: '1rem' }}>Built for how you post</p>
-              {['TikTok, Reels and Shorts, 15 to 60 seconds', 'Long YouTube videos up to 60 minutes', 'Faceless channels with AI visuals in every scene'].map((t) => (
-                <div key={t} style={{ display: 'flex', gap: '10px', padding: '10px 12px', background: '#fff', borderRadius: '12px', marginBottom: '8px', fontSize: '0.92rem', color: '#333' }}>
-                  <Icon name="check" className="mt-0.5 h-4 w-4 shrink-0 text-brand-500" strokeWidth={3} /> {t}
+            <div className="rounded-3xl bg-white p-6 shadow-card ring-1 ring-zinc-900/5">
+              <p className="mb-4 text-base font-bold text-zinc-950">Built for how you post</p>
+              {[
+                { t: 'TikTok, Reels and Shorts, 15 to 60 seconds', i: 'tiktok' },
+                { t: 'Long YouTube videos up to 60 minutes', i: 'youtube' },
+                { t: 'Faceless channels with AI visuals in every scene', i: 'sparkles' },
+              ].map(({ t, i }) => (
+                <div key={t} className="mb-2 flex items-center gap-3 rounded-xl bg-zinc-50 px-3.5 py-3 text-[15px] text-zinc-700">
+                  <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-white text-brand-500 shadow-sm"><Icon name={i} className="h-4 w-4" /></span> {t}
                 </div>
               ))}
             </div>

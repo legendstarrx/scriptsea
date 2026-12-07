@@ -3,7 +3,7 @@ import { useAuth } from '../context/AuthContext';
 import { hasProAccess, getPlanLabel } from '../utils/subscription';
 import { Alert, Badge, Button, ConfirmBody, Icon, Modal } from './ui';
 
-const SUPPORT_WHATSAPP_URL = process.env.NEXT_PUBLIC_SUPPORT_WHATSAPP_URL || 'https://wa.me/447474762495';
+const SUPPORT_EMAIL = 'support@scriptsea.com';
 
 export function initialsFor(user, userProfile) {
   const name = userProfile?.displayName || user?.displayName || user?.email || '?';
@@ -27,14 +27,13 @@ export default function ProfileModal({ onClose, user, userProfile, onUpgrade }) 
     window.location.assign('/login');
   };
 
-  const openSupport = (message) => {
-    const separator = SUPPORT_WHATSAPP_URL.includes('?') ? '&' : '?';
-    window.open(`${SUPPORT_WHATSAPP_URL}${separator}text=${encodeURIComponent(message)}`, '_blank', 'noopener,noreferrer');
+  const openSupport = (subject, message) => {
+    window.location.href = `mailto:${SUPPORT_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(message)}`;
   };
 
   const handleCancelSubscription = () => {
-    openSupport(`Hi ScriptSea support, I want to cancel my subscription. My account email is: ${user?.email || ''}`);
-    setSuccess('Opening WhatsApp so our team can cancel your plan.');
+    openSupport('Cancel my subscription', `Hi ScriptSea support, I want to cancel my subscription. My account email is: ${user?.email || ''}`);
+    setSuccess(`Opening your email app. If it doesn't open, email ${SUPPORT_EMAIL} and we'll cancel your plan.`);
   };
 
   const handleDeleteAccount = () => {
@@ -116,7 +115,7 @@ export default function ProfileModal({ onClose, user, userProfile, onUpgrade }) 
         {(error || success) && <div className="mt-5"><Alert tone={error ? 'error' : 'success'}>{error || success}</Alert></div>}
 
         <div className="mt-6 space-y-2">
-          <Button variant="secondary" className="w-full justify-start" icon="whatsapp" onClick={() => openSupport('Hi ScriptSea support, I need help with my account.')}>
+          <Button variant="secondary" className="w-full justify-start" icon="mail" onClick={() => openSupport('Help with my account', 'Hi ScriptSea support, I need help with my account.')}>
             Contact support
           </Button>
           {isPro && (

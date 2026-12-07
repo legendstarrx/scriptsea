@@ -4,8 +4,6 @@ import { hasProAccess } from '../utils/subscription';
 import { Alert, Badge, Button, Icon, Modal, cx } from './ui';
 import { track } from '../lib/app/track';
 
-const WHATSAPP_NUMBER = '+447474762495';
-const WHATSAPP_URL = `https://wa.me/${WHATSAPP_NUMBER.replace('+', '')}`;
 
 const PRO_FEATURES = [
   'Scripts from 15 seconds up to 60 minutes',
@@ -207,8 +205,8 @@ const SubscriptionModal = ({ isOpen, onClose, userProfile, reason = null }) => {
           {error && <div className="mt-5"><Alert>{error}</Alert></div>}
           <div className="mt-6 flex flex-wrap items-center justify-between gap-3 text-sm text-zinc-500">
             <span className="flex items-center gap-1.5"><Icon name="shield" className="h-4 w-4" /> Secure checkout · 7-day refund policy · Cancel anytime</span>
-            <a href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer" className="flex items-center gap-1.5 font-medium text-zinc-600 hover:text-zinc-900">
-              <Icon name="whatsapp" className="h-4 w-4 text-[#25D366]" /> Questions? Chat with us
+            <a href="mailto:support@scriptsea.com" className="flex items-center gap-1.5 font-medium text-zinc-600 hover:text-zinc-900">
+              <Icon name="mail" className="h-4 w-4 text-brand-500" /> Questions? support@scriptsea.com
             </a>
           </div>
         </div>

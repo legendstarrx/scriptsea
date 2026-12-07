@@ -41,13 +41,8 @@ function ContactModal({ onClose }) {
     <Modal onClose={onClose} size="sm" labelledBy="contact-title">
       <div className="p-6 sm:p-8">
         <h2 id="contact-title" className="text-xl font-bold text-zinc-950">Need a hand?</h2>
-        <p className="mt-1.5 text-sm text-zinc-500">We usually reply within a few hours.</p>
+        <p className="mt-1.5 text-sm text-zinc-500">Email us and we reply within 24 hours.</p>
         <div className="mt-6 space-y-3">
-          <a href="https://wa.me/447474762495" target="_blank" rel="noopener noreferrer"
-            className="flex items-center gap-3 rounded-2xl p-4 ring-1 ring-zinc-200 transition hover:bg-zinc-50">
-            <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#25D366]/10 text-[#25D366]"><Icon name="whatsapp" /></span>
-            <span><span className="block font-semibold text-zinc-900">Chat on WhatsApp</span><span className="text-sm text-zinc-500">Fastest way to reach us</span></span>
-          </a>
           <a href="mailto:support@scriptsea.com"
             className="flex items-center gap-3 rounded-2xl p-4 ring-1 ring-zinc-200 transition hover:bg-zinc-50">
             <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-brand-50 text-brand-500"><Icon name="mail" /></span>

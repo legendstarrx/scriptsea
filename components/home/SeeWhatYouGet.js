@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import Icon from '../ui/Icon';
 
 // A real ScriptSea run: one line in, the script, then the first two Omni Flash clips.
 const INPUT = 'Why most people quit their side hustle in month 2';
@@ -40,63 +41,56 @@ No cutaways, no music. No captions, no subtitles, no on-screen text.`,
   },
 ];
 
-const label = { color: '#FF3366', fontWeight: 700, fontSize: '0.75rem', textTransform: 'uppercase', letterSpacing: '0.08em', margin: '0 0 10px' };
-const box = { background: '#fff', borderRadius: '20px', padding: '24px', boxShadow: '0 4px 24px rgba(0,0,0,0.05)', textAlign: 'left' };
-
 export default function SeeWhatYouGet() {
   return (
-    <section style={{ padding: 'clamp(3rem, 6vw, 5rem) 1rem', background: '#fafafa' }}>
-      <div style={{ maxWidth: '1000px', margin: '0 auto' }}>
-        <div style={{ textAlign: 'center', marginBottom: '40px' }}>
-          <p style={{ color: '#FF3366', fontWeight: 700, fontSize: '0.82rem', textTransform: 'uppercase', letterSpacing: '0.1em', marginBottom: '8px' }}>See What You Get</p>
-          <h2 style={{ fontSize: 'clamp(1.5rem, 4vw, 2.2rem)', fontWeight: 800, color: '#111', margin: 0 }}>
+    <section className="bg-zinc-950 px-4 py-20 sm:py-24">
+      <div className="mx-auto max-w-5xl">
+        <div className="mb-12 text-center">
+          <p className="mb-3 text-xs font-bold uppercase tracking-[0.14em] text-brand-400">See What You Get</p>
+          <h2 className="text-[clamp(1.6rem,4vw,2.5rem)] font-extrabold leading-[1.15] tracking-tight text-white">
             One Line In. A Script and Every Clip Out.
           </h2>
-          <p style={{ color: '#666', fontSize: '1rem', lineHeight: 1.6, margin: '12px auto 0', maxWidth: '600px' }}>
+          <p className="mx-auto mt-4 max-w-xl text-[16px] leading-relaxed text-zinc-400">
             A real run, shortened. Each clip is sized to its words, with the same character and outfit in every one.
           </p>
         </div>
 
         {/* 1. Input */}
-        <div style={{ ...box, marginBottom: '16px', display: 'flex', alignItems: 'center', gap: '14px', flexWrap: 'wrap' }}>
-          <span style={{ background: '#111', color: '#fff', borderRadius: '50px', padding: '5px 12px', fontSize: '0.75rem', fontWeight: 700 }}>YOU TYPE</span>
-          <span style={{ color: '#111', fontSize: '1.05rem', fontWeight: 600 }}>{INPUT}</span>
-          <span style={{ color: '#999', fontSize: '0.85rem', marginLeft: 'auto' }}>30 seconds · TikTok</span>
+        <div className="mb-4 flex flex-wrap items-center gap-3 rounded-2xl bg-white/5 px-5 py-4 ring-1 ring-white/10">
+          <span className="rounded-full bg-brand-500 px-3 py-1 text-[11px] font-bold text-white">YOU TYPE</span>
+          <span className="text-[17px] font-semibold text-white">{INPUT}</span>
+          <span className="ml-auto text-sm text-zinc-500">30 seconds · TikTok</span>
         </div>
 
         {/* 2. Script */}
-        <div style={{ ...box, marginBottom: '16px', border: '2px solid #FF3366' }}>
-          <p style={label}>The script</p>
-          <h3 style={{ fontSize: '1.2rem', fontWeight: 800, color: '#111', margin: '0 0 12px' }}>{SCRIPT_TITLE}</h3>
+        <div className="mb-4 rounded-2xl bg-white p-6 shadow-[0_20px_60px_rgba(255,51,102,0.15)] ring-2 ring-brand-500">
+          <p className="mb-2 flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-brand-500"><Icon name="script" className="h-3.5 w-3.5" /> The script</p>
+          <h3 className="mb-3 text-xl font-extrabold text-zinc-950">{SCRIPT_TITLE}</h3>
           {SCRIPT.map((line, i) => (
-            <p key={i} style={{ margin: '0 0 10px', color: '#333', fontSize: '1rem', lineHeight: 1.7 }}>
-              {i === 0 ? <span style={{ background: '#FFE5EC', borderRadius: '6px', padding: '1px 4px' }}>{line}</span> : line}
+            <p key={line} className="mb-2 text-[16px] leading-relaxed text-zinc-700">
+              {i === 0 ? <span className="rounded bg-brand-100 px-1 font-semibold text-zinc-950">{line}</span> : line}
             </p>
           ))}
         </div>
 
         {/* 3. Two video prompts */}
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))', gap: '16px' }}>
+        <div className="grid gap-4 md:grid-cols-2">
           {CLIPS.map((c) => (
-            <div key={c.label} style={box}>
-              <p style={label}>{c.label} · Video prompt</p>
-              <p style={{ margin: '0 0 12px', color: '#999', fontSize: '0.82rem', fontWeight: 600 }}>{c.meta}</p>
-              <div style={{ maxHeight: '260px', overflowY: 'auto', background: '#fafafa', borderRadius: '12px', padding: '14px' }}>
-                <p style={{ margin: 0, color: '#444', fontSize: '0.86rem', lineHeight: 1.65, whiteSpace: 'pre-line' }}>{c.prompt}</p>
+            <div key={c.label} className="rounded-2xl bg-white/5 p-5 ring-1 ring-white/10">
+              <p className="mb-1 flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-brand-400"><Icon name="video" className="h-3.5 w-3.5" /> {c.label} · Video prompt</p>
+              <p className="mb-3 text-[13px] font-semibold text-zinc-500">{c.meta}</p>
+              <div className="max-h-[240px] overflow-y-auto rounded-xl bg-black/40 p-4">
+                <p className="whitespace-pre-line font-mono text-[12.5px] leading-relaxed text-zinc-300">{c.prompt}</p>
               </div>
             </div>
           ))}
         </div>
 
-        <div style={{ textAlign: 'center', marginTop: '32px' }}>
-          <Link href="/register" style={{
-            background: 'linear-gradient(135deg,#FF3366,#ff6b8a)', color: 'white', textDecoration: 'none',
-            padding: '14px 32px', borderRadius: '14px', fontSize: '1rem', fontWeight: 700,
-            boxShadow: '0 8px 30px rgba(255,51,102,0.3)', display: 'inline-block',
-          }}>
+        <div className="mt-10 text-center">
+          <Link href="/register" className="inline-block rounded-xl bg-gradient-to-br from-brand-500 to-brand-400 px-8 py-3.5 text-[15px] font-bold text-white shadow-brand transition hover:brightness-105">
             Make Yours Free →
           </Link>
-          <p style={{ fontSize: '0.82rem', color: '#999', marginTop: '10px' }}>3 free scripts. No credit card.</p>
+          <p className="mt-3 text-sm text-zinc-500">3 free scripts. No credit card.</p>
         </div>
       </div>
     </section>

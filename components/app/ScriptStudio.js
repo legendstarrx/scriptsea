@@ -196,6 +196,19 @@ export default function ScriptStudio({ mode = 'viral', isProUser, freeLeft = 0, 
   const outputRef = useRef(null);
   const exportRef = useRef(null);
 
+  // What a visitor typed in the homepage box before signing up: an idea goes to the
+  // script writer, a product link goes to Ad Scripts. Used once, then cleared.
+  useEffect(() => {
+    try {
+      // localStorage (not sessionStorage) so it survives the email-confirmation tab.
+      const saved = JSON.parse(localStorage.getItem('ss_prefill') || 'null');
+      if (!saved?.value) return;
+      if (Date.now() - (saved.at || 0) > 86400000) { localStorage.removeItem('ss_prefill'); return; }
+      if (saved.kind === 'link' && isAd) { setProductUrl(saved.value); localStorage.removeItem('ss_prefill'); }
+      if (saved.kind === 'idea' && !isAd) { setVideoTopic(saved.value); localStorage.removeItem('ss_prefill'); }
+    } catch (_e) { /* storage blocked: start empty */ }
+  }, [isAd]);
+
   const speech = useSpeechInput({
     onResult: (text) => { (isAd ? setProduct : setVideoTopic)(text); setError(''); },
     onError: (msg) => setError(msg),

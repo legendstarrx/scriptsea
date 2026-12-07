@@ -14,7 +14,6 @@ import { useRouter } from 'next/router';
 import { supabase } from '../lib/supabaseClient';
 import SEO from '../components/SEO';
 
-const WHATSAPP = 'https://wa.me/447474762495';
 const RETRY_INTERVAL_MS = 4000;
 const MAX_RETRIES = 15; // 60 seconds total
 
@@ -169,10 +168,7 @@ export default function PaymentSuccess() {
             </div>
             <h1 style={heading}>Taking longer than usual</h1>
             <p style={sub}>Your payment went through but activation is delayed. Please contact support and we&rsquo;ll activate your account manually right away.</p>
-            <a href={WHATSAPP} target="_blank" rel="noopener noreferrer" style={ctaBtn}>
-              WhatsApp support
-            </a>
-            <a href="mailto:support@scriptsea.com" style={{ ...ctaBtn, background: '#f3f4f6', color: '#374151', marginTop: 8 }}>
+            <a href="mailto:support@scriptsea.com?subject=Please%20activate%20my%20Pro%20access" style={ctaBtn}>
               Email support@scriptsea.com
             </a>
           </>
@@ -215,9 +211,7 @@ export default function PaymentSuccess() {
                 )}
                 <p style={{ margin: '12px 0 0', color: '#aaa', fontSize: '0.78rem' }}>
                   Still need help?{' '}
-                  <a href={WHATSAPP} target="_blank" rel="noopener noreferrer" style={link}>WhatsApp</a>
-                  {' '}or{' '}
-                  <a href="mailto:support@scriptsea.com" style={link}>Email us</a>
+                  <a href="mailto:support@scriptsea.com" style={link}>Email support@scriptsea.com</a>
                 </p>
               </div>
             )}
