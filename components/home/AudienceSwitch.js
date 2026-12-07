@@ -23,7 +23,7 @@ const PATHS = {
     title: 'Paste Your Product Link. Get an Ad That Sells.',
     points: [
       'We read your page for the product, price, offer and real reviews',
-      'You get the ad, 3 extra hooks to test and the on-screen text',
+      'You get the ad, the ad copy, 3 extra hooks to test and the on-screen text',
       'Then video prompts for every scene, ready for AI video',
     ],
     note: 'All for less than hiring a creative strategist for one ad.',
@@ -78,6 +78,11 @@ export default function AudienceSwitch() {
             {path === 'product' && (
               <Link href="/ugc-ad-script-generator" className="mt-4 block text-[15px] font-semibold text-brand-500 hover:text-brand-600">
                 See how the ad script generator works →
+              </Link>
+            )}
+            {path === 'product' && (
+              <Link href="/business" className="mt-2 block text-[15px] font-semibold text-zinc-700 hover:text-zinc-950">
+                ScriptSea for business owners →
               </Link>
             )}
           </div>

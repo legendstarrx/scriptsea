@@ -63,7 +63,7 @@ const MODE = {
     title: 'Ad Scripts',
     subtitle: 'UGC and video ads that sound like a real customer, built to sell.',
     cta: 'Write my ad',
-    empty: 'Paste your product link (or describe it) and pick a length. You’ll get the ad, three hooks to test, and the on-screen text.',
+    empty: 'Paste your product link (or describe it) and pick a length. You’ll get the ad, three hooks to test, the on-screen text and the ad copy.',
     loading: [
       'Reading your product and its reviews…',
       'Finding the pain that makes people stop…',
@@ -205,6 +205,7 @@ export default function ScriptStudio({ mode = 'viral', isProUser, freeLeft = 0, 
       if (!saved?.value) return;
       if (Date.now() - (saved.at || 0) > 86400000) { localStorage.removeItem('ss_prefill'); return; }
       if (saved.kind === 'link' && isAd) { setProductUrl(saved.value); localStorage.removeItem('ss_prefill'); }
+      if (saved.kind === 'product' && isAd) { setProduct(saved.value); localStorage.removeItem('ss_prefill'); }
       if (saved.kind === 'idea' && !isAd) { setVideoTopic(saved.value); localStorage.removeItem('ss_prefill'); }
     } catch (_e) { /* storage blocked: start empty */ }
   }, [isAd]);
@@ -716,6 +717,48 @@ export default function ScriptStudio({ mode = 'viral', isProUser, freeLeft = 0, 
                       <h3 className="text-[15px] font-semibold text-zinc-900">On-screen text</h3>
                       <p className="mt-1 text-sm text-zinc-500">For the first two seconds. Most people watch on mute.</p>
                       <p className="mt-3 inline-block rounded-xl bg-ink px-4 py-2.5 text-lg font-bold text-white">{script.overlay}</p>
+                    </div>
+                  )}
+                </Card>
+              )}
+
+              {/* Ad copy: the caption and headline that run with the video */}
+              {(script.adCopy?.primary || script.adCopy?.headline) && (
+                <Card className="animate-fade-up p-6 sm:p-8">
+                  <div className="flex flex-wrap items-start justify-between gap-3">
+                    <div>
+                      <h3 className="flex items-center gap-2 text-[15px] font-semibold text-zinc-900">
+                        <Icon name="megaphone" className="h-4 w-4 text-brand-500" /> Ad copy, ready to paste
+                      </h3>
+                      <p className="mt-1 text-sm text-zinc-500">The caption and headline that run with your video on Facebook, Instagram and TikTok.</p>
+                    </div>
+                    <Button variant="secondary" size="sm" icon={copied === 'adcopy-all' ? 'check' : 'copy'}
+                      onClick={() => copyText([script.adCopy.primary, script.adCopy.headline && `Headline: ${script.adCopy.headline}`].filter(Boolean).join('\n\n'), 'adcopy-all', 'Ad copy copied')}>
+                      Copy all
+                    </Button>
+                  </div>
+                  {script.adCopy.primary && (
+                    <div className="mt-4 rounded-2xl bg-zinc-50 p-4 ring-1 ring-zinc-200/70">
+                      <div className="mb-1.5 flex items-center justify-between">
+                        <span className="text-xs font-bold uppercase tracking-wide text-zinc-400">Primary text</span>
+                        <button type="button" onClick={() => copyText(script.adCopy.primary, 'adcopy-primary', 'Primary text copied')}
+                          className="rounded-lg p-1.5 text-zinc-400 transition hover:bg-zinc-200 hover:text-zinc-700" aria-label="Copy primary text">
+                          <Icon name={copied === 'adcopy-primary' ? 'check' : 'copy'} className="h-4 w-4" />
+                        </button>
+                      </div>
+                      <p className="whitespace-pre-line text-[15px] leading-relaxed text-zinc-800">{script.adCopy.primary}</p>
+                    </div>
+                  )}
+                  {script.adCopy.headline && (
+                    <div className="mt-3 rounded-2xl bg-zinc-50 p-4 ring-1 ring-zinc-200/70">
+                      <div className="mb-1.5 flex items-center justify-between">
+                        <span className="text-xs font-bold uppercase tracking-wide text-zinc-400">Headline</span>
+                        <button type="button" onClick={() => copyText(script.adCopy.headline, 'adcopy-headline', 'Headline copied')}
+                          className="rounded-lg p-1.5 text-zinc-400 transition hover:bg-zinc-200 hover:text-zinc-700" aria-label="Copy headline">
+                          <Icon name={copied === 'adcopy-headline' ? 'check' : 'copy'} className="h-4 w-4" />
+                        </button>
+                      </div>
+                      <p className="text-[16px] font-bold text-zinc-900">{script.adCopy.headline}</p>
                     </div>
                   )}
                 </Card>

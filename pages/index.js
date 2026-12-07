@@ -28,7 +28,7 @@ const MODELS = [
 
 const FAQS = [
   { q: 'What is ScriptSea?', a: 'ScriptSea is an AI script generator, ad script writer and AI video prompt generator in one. Type an idea or paste a product link, get a viral script or an ad that sells, then turn it into clip-by-clip prompts for AI video models like Seedance, Kling, Omni Flash and Veo.' },
-  { q: 'Can it write an ad from just my website?', a: 'Yes. Paste your product page link and ScriptSea reads it for the product, price, offer and real reviews, then writes the ad, three extra hooks to test and the on-screen text. It shows you exactly which facts it used, and it never makes up reviews or discounts.' },
+  { q: 'Can it write an ad from just my website?', a: 'Yes. Paste your product page link and ScriptSea reads it for the product, price, offer and real reviews, then writes the ad, the ad copy, three extra hooks to test and the on-screen text. It shows you exactly which facts it used, and it never makes up reviews or discounts.' },
   { q: 'How is this different from ChatGPT?', a: 'ChatGPT is a general chatbot. You have to tell it what to do, then fix what it gives you. ScriptSea is built only for video. Scripts open with a hook and fit your video length to the word. Video prompts keep the same character in every scene and use camera and light the way video models understand.' },
   { q: 'Which AI video models do the prompts work with?', a: 'Seedance 2.5 and 2.0, Kling 4.0, Omni Flash, Veo 3.1 and tools like Higgsfield. Pick your model and every clip is sized to the lengths it supports and timed to your voiceover. They also work in any other text-to-video model.' },
   { q: 'Do I need to know prompt engineering?', a: 'No. That is the whole point. Type your idea or paste your script, and ScriptSea handles the character, camera, lighting, style and pacing.' },
@@ -51,7 +51,7 @@ const TOOLS = [
   },
   {
     badge: 'AD SCRIPTS', title: 'Paste a Link. Get an Ad That Sells.', icon: 'megaphone', featured: true,
-    points: ['We read your product page, price, offer and reviews', 'UGC and video ads from 15 seconds to 2 minutes', '3 extra hooks to test, plus on-screen text', 'Real proof only. Never made-up reviews', 'Written like a creative strategist would'],
+    points: ['We read your product page, price, offer and reviews', 'UGC and video ads from 15 seconds to 2 minutes', '3 extra hooks to test, plus on-screen text', 'Ad copy and headline, ready to paste', 'Real proof only. Never made-up reviews', 'Written like a creative strategist would'],
     href: '/ugc-ad-script-generator', link: 'See the ad script generator →',
   },
   {

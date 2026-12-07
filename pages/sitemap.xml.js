@@ -37,6 +37,7 @@ const PAGES = [
   { path: '/blog', priority: '0.7', changefreq: 'weekly' },
   ...blogListPages(),
   ...blogPostPages(),
+  { path: '/business', priority: '0.9', changefreq: 'monthly' },
   { path: '/pricing', priority: '0.8', changefreq: 'monthly' },
   { path: '/about', priority: '0.5', changefreq: 'monthly' },
   { path: '/contact', priority: '0.4', changefreq: 'yearly' },

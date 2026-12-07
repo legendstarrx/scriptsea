@@ -21,6 +21,7 @@ const MODEL_LINKS = [
 ];
 
 const COMPANY_LINKS = [
+  { href: '/business', label: 'For Business' },
   { href: '/tools', label: 'Free Tools' },
   { href: '/blog', label: 'Blog' },
   { href: '/pricing', label: 'Pricing' },

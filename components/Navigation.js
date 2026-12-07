@@ -104,6 +104,15 @@ export default function Navigation() {
             </>
           ) : (
             <>
+              <Link href="/business" className="nav-pricing" style={{
+                textDecoration: 'none',
+                color: '#555',
+                fontSize: '0.9rem',
+                fontWeight: 500,
+                padding: '7px 4px',
+              }}>
+                For Business
+              </Link>
               <Link href="/tools" className="nav-pricing" style={{
                 textDecoration: 'none',
                 color: '#555',
