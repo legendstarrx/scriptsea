@@ -373,27 +373,27 @@ export default function Business() {
         </section>
 
         {/* ── THE RESEARCH (proof) ────────────────────────────────── */}
-        <section className="bg-zinc-950 px-4 py-20 sm:py-24">
+        <section className="bg-zinc-50/70 px-4 py-20 sm:py-24">
           <div className="mx-auto grid max-w-6xl items-center gap-12 lg:grid-cols-2">
             <div>
-              <Eyebrow dark>Why It Works</Eyebrow>
-              <H2 className="!text-white">One Link In. Deep Research Behind Every Ad.</H2>
-              <p className="mt-5 text-lg leading-relaxed text-zinc-400">
+              <Eyebrow>Why It Works</Eyebrow>
+              <H2>One Link In. Deep Research Behind Every Ad.</H2>
+              <p className="mt-5 text-lg leading-relaxed text-zinc-600">
                 Before it writes a word, ScriptSea does the research a creative strategist spends hours on. It checks what&apos;s winning in your niche right now and builds your ad around it.
               </p>
               <div className="mt-8 space-y-5">
                 {RESEARCH.map((r) => (
                   <div key={r.title} className="flex gap-4">
-                    <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-brand-500/15 text-brand-400"><Icon name={r.icon} className="h-5 w-5" /></span>
+                    <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-brand-50 text-brand-500"><Icon name={r.icon} className="h-5 w-5" /></span>
                     <div className="min-w-0">
-                      <h3 className="text-base font-bold text-white">{r.title}</h3>
-                      <p className="mt-0.5 text-[15px] leading-relaxed text-zinc-400">{r.desc}</p>
+                      <h3 className="text-base font-bold text-zinc-950">{r.title}</h3>
+                      <p className="mt-0.5 text-[15px] leading-relaxed text-zinc-600">{r.desc}</p>
                     </div>
                   </div>
                 ))}
               </div>
             </div>
-            <div className="min-w-0 rounded-3xl bg-white p-6 shadow-[0_20px_60px_rgba(255,51,102,0.2)] sm:p-7">
+            <div className="min-w-0 rounded-3xl bg-white p-6 shadow-[0_20px_60px_rgba(255,51,102,0.15)] ring-2 ring-brand-500 sm:p-7">
               <p className="mb-1 flex items-center gap-2 font-bold text-zinc-950"><Icon name="crown" className="h-4 w-4 text-brand-500" /> Built from what&apos;s winning in your niche</p>
               <p className="mb-5 text-sm text-zinc-500">You see the winning ads it learned from, with a link to each one.</p>
               <p className="mb-2 text-xs font-bold uppercase tracking-wide text-zinc-400">Patterns used in your ad</p>
@@ -417,26 +417,6 @@ export default function Business() {
                 ))}
               </div>
               <p className="mt-4 text-center text-xs text-zinc-400">Example. Your ad shows the real ads it found.</p>
-            </div>
-          </div>
-        </section>
-
-        {/* ── SAFE FOR YOUR AD ACCOUNT ────────────────────────────── */}
-        <section className="bg-zinc-50/70 px-4 py-20 sm:py-24">
-          <div className="mx-auto grid max-w-5xl items-center gap-10 md:grid-cols-2">
-            <div>
-              <Eyebrow>Real Proof Only</Eyebrow>
-              <H2>Ads That Won&apos;t Get Your Account in Trouble.</H2>
-              <p className="mt-5 text-lg leading-relaxed text-zinc-600">
-                Made-up reviews and fake discounts get ads rejected and accounts flagged. ScriptSea only uses facts from your own page, and shows you every one before you run the ad.
-              </p>
-            </div>
-            <div className="rounded-3xl bg-emerald-50/70 p-7 ring-1 ring-emerald-100">
-              {['Never invents reviews or testimonials', 'Never invents discounts, prices or offers', 'Shows every fact it used from your page', 'You check it before a single dollar is spent'].map((t) => (
-                <div key={t} className="mb-3 flex items-center gap-3 rounded-2xl bg-white px-4 py-3.5 text-[15px] font-medium text-zinc-800 shadow-sm last:mb-0">
-                  <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-emerald-500 text-white"><Icon name="check" className="h-3.5 w-3.5" strokeWidth={3.5} /></span> {t}
-                </div>
-              ))}
             </div>
           </div>
         </section>
